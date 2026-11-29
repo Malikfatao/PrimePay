@@ -7,84 +7,222 @@
 <title>PrimePay - Deposit</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#07111f;color:#fff;font-family:Arial,sans-serif;padding:20px}
-.container{max-width:480px;margin:25px auto}
-h1{color:#d4af37;text-align:center}
-.subtitle{text-align:center;color:#aaa}
-.card{background:#111e30;border:1px solid #8c7028;border-radius:18px;padding:22px;margin-top:22px}
-label{display:block;margin:18px 0 8px;color:#ddd}
-input{width:100%;padding:15px;border-radius:10px;border:1px solid #39475a;background:#07111f;color:white;font-size:17px}
-.number{font-size:25px;font-weight:bold;color:#d4af37;text-align:center;margin:18px 0}
-button{width:100%;padding:15px;border:0;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer;margin-top:12px}
-.gold{background:#d4af37;color:#07111f}
-.orange{background:#ff9f1c;color:#111}
-.secondary{background:#24344b;color:white}
-.note{color:#bbb;font-size:13px;line-height:1.6}
-.status{margin-top:15px;padding:12px;border-radius:9px;background:#24344b;color:#ddd;display:none}
+body{
+ margin:0;
+ background:#080d1b;
+ color:#fff;
+ font-family:Arial,sans-serif;
+ padding:20px;
+}
+.container{max-width:480px;margin:20px auto}
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:30px;
+}
+.logo{color:#d4af37;font-size:23px;font-weight:bold}
+.back{
+ color:#ddd;text-decoration:none;
+ background:#172238;padding:10px 15px;
+ border-radius:9px;font-size:13px;
+}
+h1{font-size:25px;margin-bottom:8px}
+.subtitle{color:#929bad;font-size:14px}
+.card{
+ background:#111a2d;
+ border:1px solid #26344b;
+ border-radius:18px;
+ padding:22px;
+ margin-top:22px;
+}
+.section-title{font-size:15px;font-weight:bold;margin-bottom:15px}
+.methods{display:flex;gap:10px}
+.method{
+ flex:1;
+ padding:14px 5px;
+ background:#080f1e;
+ border:1px solid #344158;
+ border-radius:12px;
+ text-align:center;
+ color:white;
+ cursor:pointer;
+ font-size:12px;
+}
+.method.active{
+ border:1px solid #d4af37;
+ background:#292515;
+ color:#f0cc61;
+}
+.method span{display:block;font-size:23px;margin-bottom:8px}
+label{
+ display:block;
+ color:#cbd2df;
+ font-size:13px;
+ margin:20px 0 9px;
+}
+input{
+ width:100%;
+ padding:15px;
+ border-radius:10px;
+ border:1px solid #344158;
+ background:#080f1e;
+ color:white;
+ font-size:16px;
+ outline:none;
+}
+input:focus{border-color:#d4af37}
+.amounts{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:9px;
+ margin-top:12px;
+}
+.amounts button{
+ background:#202c40;
+ border:1px solid #344158;
+ color:white;
+ padding:12px 5px;
+ border-radius:9px;
+ cursor:pointer;
+}
+.amounts button.selected{
+ border-color:#d4af37;
+ color:#f0cc61;
+}
+.pay{
+ width:100%;
+ padding:16px;
+ background:#ff9f1c;
+ color:#111;
+ border:0;
+ border-radius:11px;
+ font-size:16px;
+ font-weight:bold;
+ margin-top:25px;
+ cursor:pointer;
+}
+.note{
+ color:#929bad;
+ font-size:12px;
+ line-height:1.7;
+ margin-top:18px;
+}
+.status{
+ display:none;
+ padding:13px;
+ margin-top:15px;
+ border-radius:9px;
+ background:#292515;
+ color:#f0cc61;
+ font-size:13px;
+ line-height:1.6;
+}
+.secure{
+ text-align:center;
+ color:#8995a8;
+ font-size:12px;
+ margin-top:20px;
+}
 </style>
 </head>
 <body>
 <div class="container">
-<h1>PRIMEPAY</h1>
-<p class="subtitle">Deposit money into your wallet</p>
+
+<header>
+ <div class="logo">PRIMEPAY</div>
+ <a href="dashboard.html" class="back">← Back</a>
+</header>
+
+<h1>Deposit Funds</h1>
+<p class="subtitle">Add money to your PrimePay wallet securely.</p>
 
 <div class="card">
-<h2>MTN Mobile Money</h2>
-<p class="note">Step 1: Enter the amount you want to deposit.</p>
 
-<label>Deposit Amount (GHS)</label>
-<input id="amount" type="number" min="1" step="0.01" placeholder="Enter amount">
+ <div class="section-title">Choose payment method</div>
 
-<p class="note">Step 2: Send your payment to this MTN number.</p>
-<div class="number">0535422231</div>
+ <div class="methods">
+  <button type="button" class="method active" onclick="chooseNetwork('MTN',this)">
+   <span>🟡</span>MTN MoMo
+  </button>
+  <button type="button" class="method" onclick="chooseNetwork('Telecel',this)">
+   <span>🔴</span>Telecel
+  </button>
+  <button type="button" class="method" onclick="chooseNetwork('AirtelTigo',this)">
+   <span>🔵</span>AirtelTigo
+  </button>
+ </div>
 
-<button class="gold" onclick="copyNumber()">COPY MTN NUMBER</button>
+ <label>Deposit Amount (GHS)</label>
+ <input id="amount" type="number" min="1" step="0.01"
+ placeholder="Enter amount">
 
-<p class="note">
-Step 3: Dial *170# on your phone, select Transfer Money,
-then follow the instructions to send the exact amount.
-</p>
+ <div class="amounts">
+  <button type="button" onclick="setAmount(50,this)">GH₵50</button>
+  <button type="button" onclick="setAmount(100,this)">GH₵100</button>
+  <button type="button" onclick="setAmount(200,this)">GH₵200</button>
+ </div>
 
-<button class="orange" onclick="dialUSSD()">OPEN *170#</button>
+ <label>Mobile Money Number</label>
+ <input id="phone" type="tel" placeholder="Enter MoMo number">
 
-<label>MoMo Transaction ID</label>
-<input id="reference" type="text" placeholder="Enter transaction ID">
+ <button class="pay" onclick="continuePayment()">
+  CONTINUE TO PAYMENT →
+ </button>
 
-<p class="note">
-Step 4: After making payment, enter your transaction ID
-and submit your deposit request. Your payment will be
-verified before your wallet is credited.
-</p>
+ <div class="status" id="status"></div>
 
-<button class="gold" onclick="submitDeposit()">SUBMIT DEPOSIT</button>
-<div class="status" id="status"></div>
+ <p class="note">
+  Your payment will be processed through PrimePay's approved
+  payment gateway. Follow the Mobile Money prompt on your
+  phone to authorize your payment.
+ </p>
+
 </div>
+
+<div class="secure">
+ 🔒 Secure PrimePay checkout
+</div>
+
 </div>
 
 <script>
-function copyNumber(){
-navigator.clipboard.writeText("0535422231")
-.then(()=>alert("MTN number copied!"))
-.catch(()=>alert("Your MTN number is 0535422231"));
-}
-function dialUSSD(){
-window.location.href="tel:*170%23";
-}
-function submitDeposit(){
-const amount=Number(document.getElementById("amount").value);
-const reference=document.getElementById("reference").value.trim();
-const status=document.getElementById("status");
+let network = "MTN";
 
-if(!amount || amount<=0){
-alert("Enter a valid deposit amount.");
-return;
+function chooseNetwork(name,button){
+ network=name;
+ document.querySelectorAll(".method").forEach(item=>{
+  item.classList.remove("active");
+ });
+ button.classList.add("active");
 }
-if(!reference){
-alert("Enter your MoMo transaction ID.");
-return;
+
+function setAmount(value,button){
+ document.getElementById("amount").value=value;
+ document.querySelectorAll(".amounts button").forEach(item=>{
+  item.classList.remove("selected");
+ });
+ button.classList.add("selected");
 }
-status.style.display="block";
-status.textContent="Deposit details received on this page. Wallet credit is not yet confirmed. Please connect the secure Supabase deposit submission before accepting real payments.";
+
+function continuePayment(){
+ const amount=Number(document.getElementById("amount").value);
+ const phone=document.getElementById("phone").value.trim();
+ const status=document.getElementById("status");
+
+ if(!Number.isFinite(amount)||amount<1){
+  alert("Please enter a valid deposit amount.");
+  return;
+ }
+
+ if(!/^(0\d{9}|\+233\d{9})$/.test(phone)){
+  alert("Enter a valid Ghanaian mobile money number.");
+  return;
+ }
+
+ status.style.display="block";
+ status.textContent=
+ "Your checkout details are ready. The payment gateway is awaiting approval and connection. No payment has been initiated and your wallet has not been credited.";
 }
 </script>
 </body>
