@@ -5,127 +5,93 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PrimePay - Deposit</title>
+
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#080d1b;
- color:#fff;
- font-family:Arial,sans-serif;
- padding:20px;
+ margin:0;background:#080d1b;color:#fff;
+ font-family:Arial,sans-serif;padding:20px;
 }
 .container{max-width:480px;margin:20px auto}
 header{
- display:flex;
- justify-content:space-between;
- align-items:center;
- margin-bottom:30px;
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:30px;
 }
 .logo{color:#d4af37;font-size:23px;font-weight:bold}
 .back{
- color:#ddd;text-decoration:none;
- background:#172238;padding:10px 15px;
- border-radius:9px;font-size:13px;
+ color:#ddd;text-decoration:none;background:#172238;
+ padding:10px 15px;border-radius:9px;font-size:13px;
 }
 h1{font-size:25px;margin-bottom:8px}
 .subtitle{color:#929bad;font-size:14px}
 .card{
- background:#111a2d;
- border:1px solid #26344b;
- border-radius:18px;
- padding:22px;
- margin-top:22px;
+ background:#111a2d;border:1px solid #26344b;
+ border-radius:18px;padding:22px;margin-top:22px;
 }
 .section-title{font-size:15px;font-weight:bold;margin-bottom:15px}
-.methods{display:flex;gap:10px}
-.method{
- flex:1;
- padding:14px 5px;
- background:#080f1e;
- border:1px solid #344158;
- border-radius:12px;
- text-align:center;
- color:white;
- cursor:pointer;
- font-size:12px;
+.merchant{
+ background:#080f1e;border:1px solid #d4af37;
+ border-radius:13px;padding:18px;text-align:center;
 }
-.method.active{
- border:1px solid #d4af37;
- background:#292515;
- color:#f0cc61;
+.merchant small{color:#929bad}
+.merchant-code{
+ font-size:32px;font-weight:bold;color:#f0cc61;
+ letter-spacing:3px;margin:12px 0;
 }
-.method span{display:block;font-size:23px;margin-bottom:8px}
+.copy{
+ background:#d4af37;color:#111;border:0;
+ padding:12px 20px;border-radius:9px;
+ font-weight:bold;cursor:pointer;
+}
+.instructions{
+ background:#172238;border-radius:12px;
+ padding:15px;margin-top:18px;
+ color:#cbd2df;font-size:13px;line-height:1.8;
+}
 label{
- display:block;
- color:#cbd2df;
- font-size:13px;
+ display:block;color:#cbd2df;font-size:13px;
  margin:20px 0 9px;
 }
 input{
- width:100%;
- padding:15px;
- border-radius:10px;
- border:1px solid #344158;
- background:#080f1e;
- color:white;
- font-size:16px;
- outline:none;
+ width:100%;padding:15px;border-radius:10px;
+ border:1px solid #344158;background:#080f1e;
+ color:white;font-size:16px;outline:none;
 }
 input:focus{border-color:#d4af37}
 .amounts{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:9px;
- margin-top:12px;
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:9px;margin-top:12px;
 }
 .amounts button{
- background:#202c40;
- border:1px solid #344158;
- color:white;
- padding:12px 5px;
- border-radius:9px;
+ background:#202c40;border:1px solid #344158;
+ color:white;padding:12px 5px;border-radius:9px;
  cursor:pointer;
 }
 .amounts button.selected{
- border-color:#d4af37;
- color:#f0cc61;
+ border-color:#d4af37;color:#f0cc61;
 }
 .pay{
- width:100%;
- padding:16px;
- background:#ff9f1c;
- color:#111;
- border:0;
- border-radius:11px;
- font-size:16px;
- font-weight:bold;
- margin-top:25px;
+ width:100%;padding:16px;background:#ff9f1c;
+ color:#111;border:0;border-radius:11px;
+ font-size:15px;font-weight:bold;margin-top:25px;
  cursor:pointer;
 }
 .note{
- color:#929bad;
- font-size:12px;
- line-height:1.7;
- margin-top:18px;
+ color:#929bad;font-size:12px;
+ line-height:1.7;margin-top:18px;
 }
 .status{
- display:none;
- padding:13px;
- margin-top:15px;
- border-radius:9px;
- background:#292515;
- color:#f0cc61;
- font-size:13px;
- line-height:1.6;
+ display:none;padding:13px;margin-top:15px;
+ border-radius:9px;background:#292515;
+ color:#f0cc61;font-size:13px;line-height:1.6;
 }
 .secure{
- text-align:center;
- color:#8995a8;
- font-size:12px;
- margin-top:20px;
+ text-align:center;color:#8995a8;
+ font-size:12px;margin-top:20px;
 }
 </style>
 </head>
+
 <body>
 <div class="container">
 
@@ -139,18 +105,26 @@ input:focus{border-color:#d4af37}
 
 <div class="card">
 
- <div class="section-title">Choose payment method</div>
+ <div class="section-title">Pay with MTN MoMo</div>
 
- <div class="methods">
-  <button type="button" class="method active" onclick="chooseNetwork('MTN',this)">
-   <span>🟡</span>MTN MoMo
+ <div class="merchant">
+  <small>PRIMEPAY MTN MERCHANT CODE</small>
+  <div class="merchant-code" id="merchantCode">976647</div>
+  <button type="button" class="copy" onclick="copyCode()">
+   COPY MERCHANT CODE
   </button>
-  <button type="button" class="method" onclick="chooseNetwork('Telecel',this)">
-   <span>🔴</span>Telecel
-  </button>
-  <button type="button" class="method" onclick="chooseNetwork('AirtelTigo',this)">
-   <span>🔵</span>AirtelTigo
-  </button>
+ </div>
+
+ <div class="instructions">
+  <strong>How to make your payment</strong><br>
+  1. Open your MTN MoMo menu or app.<br>
+  2. Choose Pay to Merchant.<br>
+  3. Enter merchant code <strong>976647</strong>.<br>
+  4. Confirm that the merchant name displayed is correct.<br>
+  5. Enter your deposit amount and complete payment.<br>
+  6. Enter your transaction ID below for verification.
+  <br><br>
+  <strong>Important:</strong> Never share your MoMo PIN with anyone.
  </div>
 
  <label>Deposit Amount (GHS)</label>
@@ -163,41 +137,36 @@ input:focus{border-color:#d4af37}
   <button type="button" onclick="setAmount(200,this)">GH₵200</button>
  </div>
 
- <label>Mobile Money Number</label>
- <input id="phone" type="tel" placeholder="Enter MoMo number">
+ <label>Your MTN MoMo Number</label>
+ <input id="phone" type="tel"
+ placeholder="Enter the number you paid with">
 
- <button class="pay" onclick="continuePayment()">
-  CONTINUE TO PAYMENT →
+ <label>MTN Transaction ID</label>
+ <input id="transaction" type="text"
+ placeholder="Enter payment transaction ID">
+
+ <button class="pay" type="button" onclick="copyPaymentDetails()">
+  COPY PAYMENT CONFIRMATION →
  </button>
 
  <div class="status" id="status"></div>
 
  <p class="note">
-  Your payment will be processed through PrimePay's approved
-  payment gateway. Follow the Mobile Money prompt on your
-  phone to authorize your payment.
+  Your transaction details must be checked by PrimePay
+  before your wallet is credited. Copying these details
+  does not submit a payment or automatically credit your wallet.
  </p>
 
 </div>
 
 <div class="secure">
- 🔒 Secure PrimePay checkout
+ 🔒 PrimePay deposit verification
 </div>
 
 </div>
 
 <script>
-let network = "MTN";
-
-function chooseNetwork(name,button){
- network=name;
- document.querySelectorAll(".method").forEach(item=>{
-  item.classList.remove("active");
- });
- button.classList.add("active");
-}
-
-function setAmount(value,button){
+function chooseAmount(value,button){
  document.getElementById("amount").value=value;
  document.querySelectorAll(".amounts button").forEach(item=>{
   item.classList.remove("selected");
@@ -205,9 +174,24 @@ function setAmount(value,button){
  button.classList.add("selected");
 }
 
-function continuePayment(){
+function setAmount(value,button){
+ chooseAmount(value,button);
+}
+
+async function copyCode(){
+ const code="976647";
+ try{
+  await navigator.clipboard.writeText(code);
+  alert("Merchant code copied: "+code);
+ }catch(error){
+  prompt("Copy this merchant code:",code);
+ }
+}
+
+async function copyPaymentDetails(){
  const amount=Number(document.getElementById("amount").value);
  const phone=document.getElementById("phone").value.trim();
+ const transaction=document.getElementById("transaction").value.trim();
  const status=document.getElementById("status");
 
  if(!Number.isFinite(amount)||amount<1){
@@ -215,14 +199,32 @@ function continuePayment(){
   return;
  }
 
- if(!/^(0\d{9}|\+233\d{9})$/.test(phone)){
+ if(!/^(0\\d{9}|\\+233\\d{9})$/.test(phone)){
   alert("Enter a valid Ghanaian mobile money number.");
   return;
  }
 
- status.style.display="block";
- status.textContent=
- "Your checkout details are ready. The payment gateway is awaiting approval and connection. No payment has been initiated and your wallet has not been credited.";
+ if(!transaction){
+  alert("Please enter your MTN transaction ID.");
+  return;
+ }
+
+ const details=
+  "PRIMEPAY DEPOSIT CONFIRMATION\\n"+
+  "Merchant Code: 976647\\n"+
+  "Network: MTN MoMo\\n"+
+  "Amount: GHS "+amount.toFixed(2)+"\\n"+
+  "MoMo Number: "+phone+"\\n"+
+  "Transaction ID: "+transaction;
+
+ try{
+  await navigator.clipboard.writeText(details);
+  status.style.display="block";
+  status.textContent=
+   "Your deposit details have been copied. Send them to PrimePay support for verification. Your wallet has NOT been credited.";
+ }catch(error){
+  prompt("Copy your deposit details and send them to PrimePay support:",details);
+ }
 }
 </script>
 </body>
