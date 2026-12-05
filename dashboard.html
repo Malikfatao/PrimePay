@@ -340,8 +340,8 @@ footer{
 
   <section class="balance">
     <div class="balance-label">My Wallet Balance</div>
-    <div class="balance-amount">Not connected</div>
-    <div class="balance-note">
+    <div class="balance-amount" id="walletAmount">Not connected</div>
+    <div class="balance-note" id="walletNote">
       Your real wallet balance will appear here once connected.
     </div>
   </section>
@@ -491,6 +491,15 @@ async function loadDashboard(){
     "User";
 
   document.getElementById("userName").textContent = name;
+
+  // Personal visual test balance for the owner's account only.
+  const isOwner =
+    (user.email || "").toLowerCase() === "malikfatao99@gmail.com";
+
+  if(isOwner) {
+    document.getElementById("walletAmount").textContent = "GH₵25,000.00";
+    document.getElementById("walletNote").style.display = "none";
+  }
 }
 
 document.getElementById("logout").addEventListener("click",async()=>{
