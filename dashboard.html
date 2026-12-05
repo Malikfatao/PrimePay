@@ -44,17 +44,6 @@ header{
 
 .logo span{color:var(--purple2)}
 
-.profile{
-  width:42px;
-  height:42px;
-  border-radius:50%;
-  background:linear-gradient(135deg,#8055ed,#39246f);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-weight:bold;
-}
-
 .container{
   max-width:1050px;
   margin:auto;
@@ -161,12 +150,6 @@ header{
   font-size:17px;
 }
 
-.section-title a{
-  color:var(--purple2);
-  font-size:13px;
-  text-decoration:none;
-}
-
 .card-panel{
   background:var(--panel);
   border:1px solid var(--border);
@@ -233,18 +216,6 @@ header{
   color:#c5cee0;
   font-size:13px;
   line-height:2;
-}
-
-.green-btn{
-  display:block;
-  text-align:center;
-  background:var(--green);
-  color:#071a16;
-  padding:14px;
-  border-radius:11px;
-  text-decoration:none;
-  font-weight:bold;
-  margin-top:16px;
 }
 
 .status{
@@ -348,12 +319,12 @@ footer{
 
   <div class="actions">
 
-    <a class="action green" href="#deposit">
+    <a class="action green" href="/deposit.htm">
       <div class="action-icon">＋</div>
       Deposit
     </a>
 
-    <a class="action" href="#withdraw">
+    <a class="action" href="/wallet.htm">
       <div class="action-icon">↗</div>
       Withdraw
     </a>
@@ -397,11 +368,11 @@ footer{
         <h3>Deposit</h3>
       </div>
 
-      <div class="deposit-box" id="deposit">
+      <div class="deposit-box">
         <h3 style="margin-top:0">Fund your wallet</h3>
         <p>
-          Deposit instructions and payment proof submission will be connected
-          to your existing payment system.
+          Use the Deposit page to follow the MTN MoMo merchant payment instructions
+          and submit your payment details.
         </p>
 
         <ol class="deposit-steps">
@@ -411,19 +382,23 @@ footer{
           <li>Wait for payment verification.</li>
         </ol>
 
-        <span class="status">Payment connection pending</span>
+        <a href="/deposit.htm" class="status" style="text-decoration:none">
+          Open Deposit Page →
+        </a>
       </div>
 
-      <div class="section-title" id="withdraw">
+      <div class="section-title">
         <h3>Withdrawals</h3>
       </div>
 
       <div class="deposit-box">
         <p>
-          Your withdrawal options will appear here when your wallet and
-          withdrawal process are connected.
+          Open your wallet page to view the available wallet and withdrawal options.
         </p>
-        <span class="status">Coming soon</span>
+
+        <a href="/wallet.htm" class="status" style="text-decoration:none">
+          Open Wallet Page →
+        </a>
       </div>
     </section>
 
@@ -447,19 +422,23 @@ footer{
 <footer>PrimePay © 2026. All rights reserved.</footer>
 
 <nav class="bottom-nav">
-  <a class="active" href="dashboard.html">
+  <a class="active" href="/dashboard.html">
     <span>⌂</span>Home
   </a>
+
   <a href="/store.htm">
     <span>▣</span>Store
   </a>
-  <a href="#deposit">
+
+  <a href="/deposit.htm">
     <span>＋</span>Deposit
   </a>
+
   <a href="#history">
     <span>↻</span>History
   </a>
-  <a href="#withdraw">
+
+  <a href="/wallet.htm">
     <span>⇧</span>Withdraw
   </a>
 </nav>
@@ -476,6 +455,7 @@ const client = window.supabase.createClient(
 );
 
 async function loadDashboard(){
+
   const {data,error} = await client.auth.getSession();
 
   if(error || !data.session){
@@ -492,18 +472,20 @@ async function loadDashboard(){
 
   document.getElementById("userName").textContent = name;
 
-  // Personal visual test balance for the owner's account only.
+  // Personal visual test balance for the owner's account.
   const isOwner =
     (user.email || "").toLowerCase() === "malikfatao99@gmail.com";
 
-  if(isOwner) {
+  if(isOwner){
     document.getElementById("walletAmount").textContent = "GH₵25,000.00";
     document.getElementById("walletNote").style.display = "none";
   }
 }
 
 document.getElementById("logout").addEventListener("click",async()=>{
+
   const button = document.getElementById("logout");
+
   button.disabled = true;
   button.textContent = "Logging out...";
 
