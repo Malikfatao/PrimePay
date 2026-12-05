@@ -335,6 +335,7 @@ nav span{display:block;font-size:20px;margin-bottom:4px}
   color:#f5d76e;
   font-weight:bold;
   font-size:15px;
+  cursor:pointer;
 }
 
 .form-title{font-size:13px;letter-spacing:2px;color:#b7b8c0;font-weight:bold;margin:22px 0 12px}
@@ -534,7 +535,6 @@ nav span{display:block;font-size:20px;margin-bottom:4px}
 <p class="empty" id="empty">No cards in this category.</p>
 </main>
 
-<!-- UPDATED NAVIGATION -->
 <nav>
   <a href="dashboard.html"><span>⌂</span>Dashboard</a>
   <a href="store.htm"><span>▣</span>Store</a>
@@ -565,12 +565,14 @@ nav span{display:block;font-size:20px;margin-bottom:4px}
 
   <div class="instructions">
     <h3>MTN Mobile Money Payment</h3>
-    <p>1. Send the exact amount shown above to this MTN number:</p>
-    <div class="momo-number">0535422231</div>
-    <button class="copy-btn" onclick="copyNumber()">COPY MTN NUMBER</button>
-    <p>2. Dial <b>*170#</b> on your phone.</p>
-    <p>3. Select Transfer Money and follow the instructions to send the payment.</p>
-    <p>4. Return to PrimePay and enter your MoMo transaction ID below.</p>
+    <p>1. Open your MTN MoMo menu or app.</p>
+    <p>2. Select <b>Pay to Merchant</b>.</p>
+    <p>3. Enter this PrimePay merchant code:</p>
+    <div class="momo-number">976647</div>
+    <button class="copy-btn" onclick="copyNumber()">COPY MERCHANT CODE</button>
+    <p>4. Confirm the merchant name displayed before paying.</p>
+    <p>5. Enter the exact payment amount shown above and complete the payment.</p>
+    <p>6. Return to PrimePay and enter your transaction ID below.</p>
   </div>
 
   <div class="form-title">MOMO TRANSACTION ID</div>
@@ -623,12 +625,14 @@ function closeCheckout(){
 }
 
 function copyNumber(){
+  const code='976647';
+
   if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText('0535422231')
-    .then(()=>alert('MTN number copied!'))
-    .catch(()=>alert('Please copy this number: 0535422231'));
+    navigator.clipboard.writeText(code)
+    .then(()=>alert('PrimePay merchant code copied: '+code))
+    .catch(()=>prompt('Copy PrimePay merchant code:',code));
   }else{
-    alert('Please copy this number: 0535422231');
+    prompt('Copy PrimePay merchant code:',code);
   }
 }
 
