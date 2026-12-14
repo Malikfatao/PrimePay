@@ -50,20 +50,9 @@ header{
   padding:20px;
 }
 
-.welcome{
-  margin:12px 0 22px;
-}
-
-.welcome h2{
-  margin:0 0 8px;
-  font-size:23px;
-}
-
-.welcome p{
-  margin:0;
-  color:var(--muted);
-  font-size:14px;
-}
+.welcome{margin:12px 0 22px}
+.welcome h2{margin:0 0 8px;font-size:23px}
+.welcome p{margin:0;color:var(--muted);font-size:14px}
 
 .balance{
   background:linear-gradient(125deg,#38206f,#7046ce,#392b80);
@@ -86,21 +75,17 @@ header{
   top:-65px;
 }
 
-.balance-label{
-  color:#ded4ff;
-  font-size:14px;
-}
+.balance-label{color:#ded4ff;font-size:14px}
 
 .balance-amount{
   font-size:29px;
   font-weight:bold;
   margin:14px 0;
+  position:relative;
+  z-index:1;
 }
 
-.balance-note{
-  font-size:12px;
-  color:#ded4ff;
-}
+.balance-note{font-size:12px;color:#ded4ff}
 
 .actions{
   display:grid;
@@ -145,10 +130,7 @@ header{
   margin:25px 0 14px;
 }
 
-.section-title h3{
-  margin:0;
-  font-size:17px;
-}
+.section-title h3{margin:0;font-size:17px}
 
 .card-panel{
   background:var(--panel);
@@ -179,16 +161,8 @@ header{
   top:25px;
 }
 
-.card-brand{
-  font-size:20px;
-  font-weight:bold;
-}
-
-.card-caption{
-  color:#ded4ff;
-  font-size:12px;
-  margin-top:8px;
-}
+.card-brand{font-size:20px;font-weight:bold}
+.card-caption{color:#ded4ff;font-size:12px;margin-top:8px}
 
 .card-empty{
   text-align:center;
@@ -311,9 +285,9 @@ footer{
 
   <section class="balance">
     <div class="balance-label">My Wallet Balance</div>
-    <div class="balance-amount" id="walletAmount">Not connected</div>
+    <div class="balance-amount" id="walletAmount">Loading...</div>
     <div class="balance-note" id="walletNote">
-      Your real wallet balance will appear here once connected.
+      Connecting to your PrimePay wallet...
     </div>
   </section>
 
@@ -410,8 +384,7 @@ footer{
 
   <div class="card-panel">
     <div class="card-empty">
-      Your transaction history will appear here after connecting your
-      existing transactions database.
+      Your transaction history will appear here after connecting your existing transactions database.
     </div>
   </div>
 
@@ -454,11 +427,17 @@ const client = window.supabase.createClient(
   SUPABASE_KEY
 );
 
-async function loadDashboard(){
+async function loadDashboard() {
+  const amount = document.getElementById("walletAmount");
+  const note = document.getElementById("walletNote");
+  const message = document.getElementById("message");
 
-  const {data,error} = await client.auth.getSession();
+  amount.textContent = "Loading...";
+  message.textContent = "";
 
-  if(error || !data.session){
+  const {data, error} = await client.auth.getSession();
+
+  if (error || !data.session) {
     window.location.replace("/login.htm");
     return;
   }
@@ -467,23 +446,47 @@ async function loadDashboard(){
 
   const name =
     user.user_metadata?.full_name ||
+    user.user_metadata?.name ||
     user.email?.split("@")[0] ||
     "User";
 
   document.getElementById("userName").textContent = name;
 
-  // Personal visual test balance for the owner's account.
-  const isOwner =
-    (user.email || "").toLowerCase() === "malikfatao99@gmail.com";
+  const {data: wallet, error: walletError} = await client
+    .from("wallets")
+    .select("balance")
+    .eq("user_id", user.id)
+    .maybeSingle();
 
-  if(isOwner){
-    document.getElementById("walletAmount").textContent = "GH₵57,560.00";
-    document.getElementById("walletNote").style.display = "none";
+  if (walletError) {
+    amount.textContent = "Unavailable";
+    note.textContent = "Wallet error: " + walletError.message;
+    return;
   }
+
+  if (!wallet) {
+    amount.textContent = "GH₵0.00";
+    note.textContent = "No wallet record found for this account.";
+    return;
+  }
+
+  const balance = Number(wallet.balance);
+
+  if (!Number.isFinite(balance)) {
+    amount.textContent = "Unavailable";
+    note.textContent = "Invalid wallet balance.";
+    return;
+  }
+
+  amount.textContent = "GH₵" + balance.toLocaleString("en-GH", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+
+  note.textContent = "Your available PrimePay wallet balance.";
 }
 
-document.getElementById("logout").addEventListener("click",async()=>{
-
+document.getElementById("logout").addEventListener("click", async () => {
   const button = document.getElementById("logout");
 
   button.disabled = true;
@@ -491,7 +494,7 @@ document.getElementById("logout").addEventListener("click",async()=>{
 
   const {error} = await client.auth.signOut();
 
-  if(error){
+  if (error) {
     document.getElementById("message").textContent = error.message;
     button.disabled = false;
     button.textContent = "Logout";
