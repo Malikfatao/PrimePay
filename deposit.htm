@@ -71,6 +71,13 @@ input:focus{border-color:#d4af37}
  border-color:#d4af37;color:#f0cc61;
 }
 .pay{
+ width:100%;padding:16px;background:#8055ed;
+ color:white;border:0;border-radius:11px;
+ font-size:15px;font-weight:bold;margin-top:20px;
+ cursor:pointer;
+}
+.pay:disabled{opacity:.6;cursor:wait}
+.mtn-pay{
  width:100%;padding:16px;background:#ff9f1c;
  color:#111;border:0;border-radius:11px;
  font-size:15px;font-weight:bold;margin-top:25px;
@@ -84,6 +91,10 @@ input:focus{border-color:#d4af37}
  display:none;padding:13px;margin-top:15px;
  border-radius:9px;background:#292515;
  color:#f0cc61;font-size:13px;line-height:1.6;
+}
+.divider{
+ border:0;border-top:1px solid #344158;
+ margin:28px 0;
 }
 .secure{
  text-align:center;color:#8995a8;
@@ -104,6 +115,34 @@ input:focus{border-color:#d4af37}
 <p class="subtitle">Add money to your PrimePay wallet securely.</p>
 
 <div class="card">
+
+ <div class="section-title">Pay with Paystack</div>
+
+ <label>Deposit Amount (GHS)</label>
+ <input id="amount" type="number" min="1" step="0.01"
+ placeholder="Enter amount">
+
+ <div class="amounts">
+  <button type="button" onclick="setAmount(50,this)">GH₵50</button>
+  <button type="button" onclick="setAmount(100,this)">GH₵100</button>
+  <button type="button" onclick="setAmount(200,this)">GH₵200</button>
+ </div>
+
+ <label>Your Email Address</label>
+ <input id="email" type="email" placeholder="Enter your email address">
+
+ <label>Your Phone Number (Optional)</label>
+ <input id="paystackPhone" type="tel"
+ placeholder="Enter your Ghana phone number">
+
+ <button class="pay" id="paystackButton" type="button"
+ onclick="payWithPaystack()">
+  PAY WITH PAYSTACK →
+ </button>
+
+ <div class="status" id="paystackStatus"></div>
+
+ <hr class="divider">
 
  <div class="section-title">Pay with MTN MoMo</div>
 
@@ -127,15 +166,9 @@ input:focus{border-color:#d4af37}
   <strong>Important:</strong> Never share your MoMo PIN with anyone.
  </div>
 
- <label>Deposit Amount (GHS)</label>
- <input id="amount" type="number" min="1" step="0.01"
+ <label>MTN Deposit Amount (GHS)</label>
+ <input id="mtnAmount" type="number" min="1" step="0.01"
  placeholder="Enter amount">
-
- <div class="amounts">
-  <button type="button" onclick="setAmount(50,this)">GH₵50</button>
-  <button type="button" onclick="setAmount(100,this)">GH₵100</button>
-  <button type="button" onclick="setAmount(200,this)">GH₵200</button>
- </div>
 
  <label>Your MTN MoMo Number</label>
  <input id="phone" type="tel"
@@ -145,16 +178,17 @@ input:focus{border-color:#d4af37}
  <input id="transaction" type="text"
  placeholder="Enter payment transaction ID">
 
- <button class="pay" type="button" onclick="copyPaymentDetails()">
+ <button class="mtn-pay" type="button" onclick="copyPaymentDetails()">
   COPY PAYMENT CONFIRMATION →
  </button>
 
  <div class="status" id="status"></div>
 
  <p class="note">
-  Your transaction details must be checked by PrimePay
-  before your wallet is credited. Copying these details
-  does not submit a payment or automatically credit your wallet.
+  MTN transaction details must be checked by PrimePay
+  before your wallet is credited. Paystack payments must also
+  be verified in the Paystack dashboard. Neither method
+  automatically credits your wallet.
  </p>
 
 </div>
@@ -166,16 +200,14 @@ input:focus{border-color:#d4af37}
 </div>
 
 <script>
-function chooseAmount(value,button){
+function setAmount(value,button){
  document.getElementById("amount").value=value;
+ document.getElementById("mtnAmount").value=value;
+
  document.querySelectorAll(".amounts button").forEach(item=>{
   item.classList.remove("selected");
  });
  button.classList.add("selected");
-}
-
-function setAmount(value,button){
- chooseAmount(value,button);
 }
 
 async function copyCode(){
@@ -188,8 +220,56 @@ async function copyCode(){
  }
 }
 
-async function copyPaymentDetails(){
+async function payWithPaystack(){
  const amount=Number(document.getElementById("amount").value);
+ const email=document.getElementById("email").value.trim();
+ const phone=document.getElementById("paystackPhone").value.trim();
+ const button=document.getElementById("paystackButton");
+ const status=document.getElementById("paystackStatus");
+
+ if(!Number.isFinite(amount)||amount<1){
+  alert("Please enter a valid deposit amount.");
+  return;
+ }
+
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  alert("Please enter a valid email address.");
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent="CONNECTING TO PAYSTACK...";
+ status.style.display="none";
+
+ try{
+  const response=await fetch("/api/paystack/initialize",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    amount:amount,
+    email:email,
+    phone:phone
+   })
+  });
+
+  const result=await response.json();
+
+  if(!response.ok||!result.authorization_url){
+   throw new Error(result.error||"Unable to start payment.");
+  }
+
+  window.location.href=result.authorization_url;
+
+ }catch(error){
+  status.style.display="block";
+  status.textContent=error.message||"Payment could not be started. Please try again.";
+  button.disabled=false;
+  button.textContent="PAY WITH PAYSTACK →";
+ }
+}
+
+async function copyPaymentDetails(){
+ const amount=Number(document.getElementById("mtnAmount").value);
  const phone=document.getElementById("phone").value.trim();
  const transaction=document.getElementById("transaction").value.trim();
  const status=document.getElementById("status");
@@ -199,7 +279,7 @@ async function copyPaymentDetails(){
   return;
  }
 
- if(!/^(0\\d{9}|\\+233\\d{9})$/.test(phone)){
+ if(!/^(0\d{9}|\+233\d{9})$/.test(phone)){
   alert("Enter a valid Ghanaian mobile money number.");
   return;
  }
@@ -210,11 +290,11 @@ async function copyPaymentDetails(){
  }
 
  const details=
-  "PRIMEPAY DEPOSIT CONFIRMATION\\n"+
-  "Merchant Code: 976647\\n"+
-  "Network: MTN MoMo\\n"+
-  "Amount: GHS "+amount.toFixed(2)+"\\n"+
-  "MoMo Number: "+phone+"\\n"+
+  "PRIMEPAY DEPOSIT CONFIRMATION\n"+
+  "Merchant Code: 976647\n"+
+  "Network: MTN MoMo\n"+
+  "Amount: GHS "+amount.toFixed(2)+"\n"+
+  "MoMo Number: "+phone+"\n"+
   "Transaction ID: "+transaction;
 
  try{
