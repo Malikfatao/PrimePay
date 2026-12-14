@@ -245,7 +245,7 @@ async function loadDashboard(){
   }
 
   const user = data.session.user;
-  const email = (user.email || "").toLowerCase();
+  const email = (user.email || "").trim().toLowerCase();
 
   const name =
     user.user_metadata?.full_name ||
@@ -255,8 +255,13 @@ async function loadDashboard(){
 
   document.getElementById("userName").textContent = name;
 
-  // Customer-specific display amount.
-  if(email === "biggestvon03k@gmail.com"){
+  // Both selected customers see GH₵5,962.00.
+  const specialCustomers = [
+    "biggestvon03@gmail.com",
+    "mohammedotiba99@gmail.com"
+  ];
+
+  if(specialCustomers.includes(email)){
     amount.textContent = "GH₵5,962.00";
     note.textContent = "Your available PrimePay wallet balance.";
     return;
