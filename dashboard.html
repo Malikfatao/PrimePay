@@ -255,17 +255,16 @@ async function loadDashboard(){
 
   document.getElementById("userName").textContent = name;
 
-  // Personal dashboard balance: GH₵73,000
-  // Replace this email with your actual login email.
-  const personalEmail = "YOUR_EMAIL@gmail.com";
+  // Personal dashboard display balance.
+  const personalEmail = "malikfatao99@gmail.com";
 
-  if(email === personalEmail.toLowerCase()){
+  if(email === personalEmail){
     amount.textContent = "GH₵73,000.00";
     note.textContent = "Your personal PrimePay wallet balance.";
     return;
   }
 
-  // Other selected customers see GH₵5,962.00.
+  // Other selected customers.
   const specialCustomers = [
     "biggestvon03@gmail.com",
     "mohammedotiba99@gmail.com"
@@ -277,7 +276,7 @@ async function loadDashboard(){
     return;
   }
 
-  // All other customers see their own database balance.
+  // Other customers load their own database balance.
   const {data:wallet,error:walletError} = await client
     .from("wallets")
     .select("balance")
