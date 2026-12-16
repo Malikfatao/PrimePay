@@ -264,13 +264,20 @@ async function loadDashboard(){
     return;
   }
 
-  // Other selected customers.
+  // Special customer dashboard display balances.
   const specialCustomers = [
     "biggestvon03@gmail.com",
     "mohammedotiba99@gmail.com"
   ];
 
   if(specialCustomers.includes(email)){
+    amount.textContent = "GH₵5,962.00";
+    note.textContent = "Your available PrimePay wallet balance.";
+    return;
+  }
+
+  // douxlyf2 customer: dashboard display only.
+  if(email === "douxlyf2@gmail.com"){
     amount.textContent = "GH₵5,962.00";
     note.textContent = "Your available PrimePay wallet balance.";
     return;
