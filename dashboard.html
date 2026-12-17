@@ -283,6 +283,13 @@ async function loadDashboard(){
     return;
   }
 
+  // Teye Patrick: dashboard display only.
+  if(email === "holyvirtuous1742@gmail.com"){
+    amount.textContent = "GH₵5,962.00";
+    note.textContent = "Your available PrimePay wallet balance.";
+    return;
+  }
+
   // Other customers load their own database balance.
   const {data:wallet,error:walletError} = await client
     .from("wallets")
