@@ -253,10 +253,16 @@ async function loadDashboard(){
     user.email?.split("@")[0] ||
     "User";
 
-  document.getElementById("userName").textContent =
-    email === "biggestvon03k@gmail.com" ? "Grant Addo" : name;
+  // Customer display names
+  const customerNames = {
+    "hajarathr25@gmail.com": "Bashiru Omuro",
+    "biggestvon03k@gmail.com": "Grant Addo"
+  };
 
-  // Personal dashboard display balance.
+  document.getElementById("userName").textContent =
+    customerNames[email] || name;
+
+  // Personal dashboard display balance
   const personalEmail = "malikfatao99@gmail.com";
 
   if(email === personalEmail){
@@ -265,11 +271,12 @@ async function loadDashboard(){
     return;
   }
 
-  // Special customer dashboard display balances.
+  // Special customer dashboard display balances
   const specialCustomers = [
     "biggestvon03@gmail.com",
     "biggestvon03k@gmail.com",
-    "mohammedotiba99@gmail.com"
+    "mohammedotiba99@gmail.com",
+    "hajarathr25@gmail.com"
   ];
 
   if(specialCustomers.includes(email)){
@@ -278,21 +285,21 @@ async function loadDashboard(){
     return;
   }
 
-  // douxlyf2 customer: dashboard display only.
+  // douxlyf2 customer: dashboard display only
   if(email === "douxlyf2@gmail.com"){
     amount.textContent = "GH₵5,962.00";
     note.textContent = "Your available PrimePay wallet balance.";
     return;
   }
 
-  // Teye Patrick: dashboard display only.
+  // Teye Patrick: dashboard display only
   if(email === "holyvirtuous1742@gmail.com"){
     amount.textContent = "GH₵5,962.00";
     note.textContent = "Your available PrimePay wallet balance.";
     return;
   }
 
-  // Other customers load their own database balance.
+  // Other customers load their own database balance
   const {data:wallet,error:walletError} = await client
     .from("wallets")
     .select("balance")
