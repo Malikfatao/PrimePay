@@ -32,6 +32,7 @@ header{
 .welcome{margin:12px 0 22px}
 .welcome h2{margin:0 0 8px;font-size:23px}
 .welcome p{margin:0;color:var(--muted);font-size:14px}
+
 .balance{
   background:linear-gradient(125deg,#38206f,#7046ce,#392b80);
   padding:25px;border-radius:20px;position:relative;
@@ -47,6 +48,7 @@ header{
   position:relative;z-index:1;
 }
 .balance-note{font-size:12px;color:#ded4ff}
+
 .actions{
   display:grid;grid-template-columns:repeat(4,1fr);
   gap:12px;margin:20px 0 28px;
@@ -63,11 +65,13 @@ header{
   background:#8055ed25;color:var(--purple2);
 }
 .action.green .action-icon{background:#35dc9120;color:var(--green)}
+
 .section-title{
   display:flex;align-items:center;justify-content:space-between;
   margin:25px 0 14px;
 }
 .section-title h3{margin:0;font-size:17px}
+
 .card-panel{
   background:var(--panel);border:1px solid var(--border);
   padding:20px;border-radius:17px;margin-bottom:18px;
@@ -98,6 +102,63 @@ header{
   display:inline-block;background:#8055ed25;color:#bca5ff;
   padding:7px 11px;border-radius:20px;font-size:11px;margin-top:10px;
 }
+
+/* LIVE PREVIEW */
+.live-panel{
+  background:linear-gradient(145deg,#15152e,#111a2d);
+  border:1px solid #49377b;
+  border-radius:18px;padding:18px;margin:20px 0 25px;
+  overflow:hidden;
+}
+.live-heading{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:16px;
+}
+.live-heading h3{margin:0;font-size:17px}
+.live-badge{
+  display:flex;align-items:center;gap:7px;
+  background:#35dc9118;color:#35dc91;
+  padding:7px 11px;border-radius:20px;
+  font-size:10px;font-weight:bold;letter-spacing:1px;
+}
+.live-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:#35dc91;animation:pulse 1.2s infinite;
+}
+@keyframes pulse{
+  0%,100%{opacity:1;box-shadow:0 0 0 0 #35dc9160}
+  50%{opacity:.5;box-shadow:0 0 0 6px #35dc9100}
+}
+.activity-list{display:grid;gap:10px}
+.activity-item{
+  display:flex;align-items:center;gap:12px;
+  background:#ffffff08;border:1px solid #ffffff0c;
+  padding:12px;border-radius:12px;
+  animation:appear .4s ease;
+}
+@keyframes appear{
+  from{opacity:0;transform:translateY(7px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.activity-icon{
+  width:38px;height:38px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.activity-icon.cashout{background:#35dc9120;color:#35dc91}
+.activity-icon.deposit{background:#8055ed30;color:#bca5ff}
+.activity-icon.purchase{background:#e5a63a20;color:#f4c46e}
+.activity-info{flex:1;min-width:0}
+.activity-info strong{font-size:12px;display:block;margin-bottom:5px}
+.activity-info small{font-size:11px;color:var(--muted)}
+.activity-amount{text-align:right;white-space:nowrap}
+.activity-amount strong{font-size:12px;color:#35dc91;display:block}
+.activity-amount small{font-size:10px;color:var(--muted)}
+.live-foot{
+  color:#8290a5;font-size:10px;margin-top:14px;
+  text-align:center;
+}
+
 footer{text-align:center;padding:25px;color:#66758e;font-size:12px}
 .bottom-nav{
   position:fixed;bottom:0;left:0;right:0;background:#10182a;
@@ -112,12 +173,17 @@ footer{text-align:center;padding:25px;color:#66758e;font-size:12px}
   color:#ff8b98;padding:10px 14px;border-radius:9px;cursor:pointer;
 }
 #message{color:#ff9aa5;font-size:13px;text-align:center;margin:15px 0}
+
 @media(min-width:700px){
   .dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
   .actions{gap:18px}
   .action{padding:22px 10px;font-size:14px}
 }
-@media(max-width:380px){.actions{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:380px){
+  .actions{grid-template-columns:repeat(2,1fr)}
+  .activity-info strong{font-size:11px}
+  .activity-amount strong{font-size:11px}
+}
 </style>
 </head>
 
@@ -134,6 +200,23 @@ footer{text-align:center;padding:25px;color:#66758e;font-size:12px}
   <h2>Welcome, <span id="userName">User</span> 👋</h2>
   <p>Your money. Smarter. Simpler.</p>
 </div>
+
+<!-- LIVE CUSTOMER ACTIVITY -->
+<section class="live-panel">
+  <div class="live-heading">
+    <h3>PrimePay Activity</h3>
+    <div class="live-badge">
+      <span class="live-dot"></span>
+      LIVE PREVIEW
+    </div>
+  </div>
+
+  <div class="activity-list" id="activityList"></div>
+
+  <div class="live-foot">
+    Illustrative activity preview · Not actual customer transactions
+  </div>
+</section>
 
 <section class="balance">
   <div class="balance-label">My Wallet Balance</div>
@@ -253,7 +336,6 @@ async function loadDashboard(){
     user.email?.split("@")[0] ||
     "User";
 
-  // Customer display names
   const customerNames = {
     "hajarathr25@gmail.com": "Bashiru Omuro",
     "biggestvon03k@gmail.com": "Grant Addo"
@@ -262,7 +344,6 @@ async function loadDashboard(){
   document.getElementById("userName").textContent =
     customerNames[email] || name;
 
-  // Personal dashboard display balance
   const personalEmail = "malikfatao99@gmail.com";
 
   if(email === personalEmail){
@@ -271,7 +352,6 @@ async function loadDashboard(){
     return;
   }
 
-  // Special customer dashboard display balances
   const specialCustomers = [
     "biggestvon03@gmail.com",
     "biggestvon03k@gmail.com",
@@ -285,21 +365,18 @@ async function loadDashboard(){
     return;
   }
 
-  // douxlyf2 customer: dashboard display only
   if(email === "douxlyf2@gmail.com"){
     amount.textContent = "GH₵5,962.00";
     note.textContent = "Your available PrimePay wallet balance.";
     return;
   }
 
-  // Teye Patrick: dashboard display only
   if(email === "holyvirtuous1742@gmail.com"){
     amount.textContent = "GH₵5,962.00";
     note.textContent = "Your available PrimePay wallet balance.";
     return;
   }
 
-  // Other customers load their own database balance
   const {data:wallet,error:walletError} = await client
     .from("wallets")
     .select("balance")
@@ -333,6 +410,103 @@ async function loadDashboard(){
 
   note.textContent = "Your available PrimePay wallet balance.";
 }
+
+/* LIVE PREVIEW ACTIVITY */
+const previewActivities = [
+  {
+    type:"cashout",
+    icon:"↗",
+    title:"Cashout preview",
+    phone:"024 *** **17",
+    amount:500
+  },
+  {
+    type:"deposit",
+    icon:"＋",
+    title:"Deposit preview",
+    phone:"055 *** **42",
+    amount:350
+  },
+  {
+    type:"purchase",
+    icon:"▣",
+    title:"Gift card purchase preview",
+    phone:"020 *** **81",
+    amount:750
+  },
+  {
+    type:"cashout",
+    icon:"↗",
+    title:"Cashout preview",
+    phone:"050 *** **63",
+    amount:250
+  },
+  {
+    type:"deposit",
+    icon:"＋",
+    title:"Deposit preview",
+    phone:"027 *** **91",
+    amount:1000
+  },
+  {
+    type:"purchase",
+    icon:"▣",
+    title:"Gift card purchase preview",
+    phone:"059 *** **28",
+    amount:350
+  }
+];
+
+let activityIndex = 0;
+
+function renderActivity(){
+
+  const list = document.getElementById("activityList");
+  const activity = previewActivities[activityIndex];
+
+  const labels = {
+    cashout:"Cashout",
+    deposit:"Deposit",
+    purchase:"Gift card"
+  };
+
+  const row = document.createElement("div");
+  row.className = "activity-item";
+
+  const icon = document.createElement("div");
+  icon.className = "activity-icon " + activity.type;
+  icon.textContent = activity.icon;
+
+  const info = document.createElement("div");
+  info.className = "activity-info";
+
+  const title = document.createElement("strong");
+  title.textContent = activity.title;
+
+  const phone = document.createElement("small");
+  phone.textContent = "Preview number: " + activity.phone;
+
+  info.append(title,phone);
+
+  const price = document.createElement("div");
+  price.className = "activity-amount";
+
+  const value = document.createElement("strong");
+  value.textContent = "GH₵" + activity.amount.toLocaleString("en-GH");
+
+  const kind = document.createElement("small");
+  kind.textContent = labels[activity.type];
+
+  price.append(value,kind);
+  row.append(icon,info,price);
+
+  list.replaceChildren(row);
+
+  activityIndex = (activityIndex + 1) % previewActivities.length;
+}
+
+renderActivity();
+setInterval(renderActivity,4000);
 
 document.getElementById("logout").addEventListener("click",async()=>{
   const button = document.getElementById("logout");
