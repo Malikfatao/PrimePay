@@ -103,59 +103,71 @@ header{
   padding:7px 11px;border-radius:20px;font-size:11px;margin-top:10px;
 }
 
-/* LIVE PREVIEW */
+/* LARGE LIVE PREVIEW */
 .live-panel{
-  background:linear-gradient(145deg,#15152e,#111a2d);
-  border:1px solid #49377b;
-  border-radius:18px;padding:18px;margin:20px 0 25px;
+  background:linear-gradient(145deg,#191638,#111a2d);
+  border:1px solid #6547a8;
+  border-radius:20px;
+  padding:23px;
+  margin:20px 0 27px;
   overflow:hidden;
+  box-shadow:0 8px 28px #00000030;
 }
 .live-heading{
   display:flex;align-items:center;justify-content:space-between;
-  margin-bottom:16px;
+  margin-bottom:20px;
+  gap:10px;
 }
-.live-heading h3{margin:0;font-size:17px}
+.live-heading h3{margin:0;font-size:20px}
 .live-badge{
-  display:flex;align-items:center;gap:7px;
+  display:flex;align-items:center;gap:8px;
   background:#35dc9118;color:#35dc91;
-  padding:7px 11px;border-radius:20px;
-  font-size:10px;font-weight:bold;letter-spacing:1px;
+  padding:9px 13px;border-radius:20px;
+  font-size:11px;font-weight:bold;letter-spacing:1px;
+  white-space:nowrap;
 }
 .live-dot{
-  width:7px;height:7px;border-radius:50%;
+  width:9px;height:9px;border-radius:50%;
   background:#35dc91;animation:pulse 1.2s infinite;
 }
 @keyframes pulse{
   0%,100%{opacity:1;box-shadow:0 0 0 0 #35dc9160}
-  50%{opacity:.5;box-shadow:0 0 0 6px #35dc9100}
+  50%{opacity:.5;box-shadow:0 0 0 7px #35dc9100}
 }
-.activity-list{display:grid;gap:10px}
+.activity-list{display:grid;gap:12px}
 .activity-item{
-  display:flex;align-items:center;gap:12px;
-  background:#ffffff08;border:1px solid #ffffff0c;
-  padding:12px;border-radius:12px;
+  display:flex;align-items:center;gap:15px;
+  background:#ffffff0b;
+  border:1px solid #ffffff12;
+  padding:19px 16px;
+  border-radius:15px;
+  min-height:90px;
   animation:appear .4s ease;
 }
 @keyframes appear{
-  from{opacity:0;transform:translateY(7px)}
+  from{opacity:0;transform:translateY(8px)}
   to{opacity:1;transform:translateY(0)}
 }
 .activity-icon{
-  width:38px;height:38px;border-radius:12px;
+  width:53px;height:53px;border-radius:15px;
   display:flex;align-items:center;justify-content:center;
-  font-size:18px;flex-shrink:0;
+  font-size:25px;flex-shrink:0;
 }
 .activity-icon.cashout{background:#35dc9120;color:#35dc91}
 .activity-icon.deposit{background:#8055ed30;color:#bca5ff}
 .activity-icon.purchase{background:#e5a63a20;color:#f4c46e}
 .activity-info{flex:1;min-width:0}
-.activity-info strong{font-size:12px;display:block;margin-bottom:5px}
-.activity-info small{font-size:11px;color:var(--muted)}
+.activity-info strong{
+  font-size:15px;display:block;margin-bottom:8px;
+}
+.activity-info small{font-size:12px;color:var(--muted)}
 .activity-amount{text-align:right;white-space:nowrap}
-.activity-amount strong{font-size:12px;color:#35dc91;display:block}
-.activity-amount small{font-size:10px;color:var(--muted)}
+.activity-amount strong{
+  font-size:17px;color:#35dc91;display:block;margin-bottom:6px;
+}
+.activity-amount small{font-size:11px;color:var(--muted)}
 .live-foot{
-  color:#8290a5;font-size:10px;margin-top:14px;
+  color:#8290a5;font-size:11px;margin-top:17px;
   text-align:center;
 }
 
@@ -181,8 +193,13 @@ footer{text-align:center;padding:25px;color:#66758e;font-size:12px}
 }
 @media(max-width:380px){
   .actions{grid-template-columns:repeat(2,1fr)}
-  .activity-info strong{font-size:11px}
-  .activity-amount strong{font-size:11px}
+  .activity-item{gap:10px;padding:13px 10px}
+  .activity-icon{width:43px;height:43px;font-size:21px}
+  .activity-info strong{font-size:12px}
+  .activity-info small{font-size:10px}
+  .activity-amount strong{font-size:13px}
+  .live-panel{padding:16px}
+  .live-heading h3{font-size:16px}
 }
 </style>
 </head>
@@ -201,7 +218,7 @@ footer{text-align:center;padding:25px;color:#66758e;font-size:12px}
   <p>Your money. Smarter. Simpler.</p>
 </div>
 
-<!-- LIVE CUSTOMER ACTIVITY -->
+<!-- LIVE PREVIEW -->
 <section class="live-panel">
   <div class="live-heading">
     <h3>PrimePay Activity</h3>
@@ -214,7 +231,7 @@ footer{text-align:center;padding:25px;color:#66758e;font-size:12px}
   <div class="activity-list" id="activityList"></div>
 
   <div class="live-foot">
-    Illustrative activity preview · Not actual customer transactions
+    Illustrative activity preview · Sample figures
   </div>
 </section>
 
@@ -411,48 +428,76 @@ async function loadDashboard(){
   note.textContent = "Your available PrimePay wallet balance.";
 }
 
-/* LIVE PREVIEW ACTIVITY */
+/* LIVE PREVIEW ACTIVITY - SAMPLE FIGURES */
 const previewActivities = [
   {
     type:"cashout",
     icon:"↗",
     title:"Cashout preview",
-    phone:"024 *** **17",
-    amount:500
+    phone:"024 *** 4817",
+    amount:5962
   },
   {
-    type:"deposit",
-    icon:"＋",
-    title:"Deposit preview",
-    phone:"055 *** **42",
-    amount:350
+    type:"cashout",
+    icon:"↗",
+    title:"Cashout preview",
+    phone:"055 *** 6242",
+    amount:6500
   },
   {
     type:"purchase",
     icon:"▣",
     title:"Gift card purchase preview",
-    phone:"020 *** **81",
+    phone:"020 *** 7181",
     amount:750
   },
   {
     type:"cashout",
     icon:"↗",
     title:"Cashout preview",
-    phone:"050 *** **63",
-    amount:250
+    phone:"050 *** 9363",
+    amount:7200
   },
   {
     type:"deposit",
     icon:"＋",
     title:"Deposit preview",
-    phone:"027 *** **91",
+    phone:"027 *** 5191",
     amount:1000
+  },
+  {
+    type:"cashout",
+    icon:"↗",
+    title:"Cashout preview",
+    phone:"059 *** 8428",
+    amount:8500
+  },
+  {
+    type:"cashout",
+    icon:"↗",
+    title:"Cashout preview",
+    phone:"024 *** 3175",
+    amount:10000
   },
   {
     type:"purchase",
     icon:"▣",
     title:"Gift card purchase preview",
-    phone:"059 *** **28",
+    phone:"054 *** 2684",
+    amount:350
+  },
+  {
+    type:"cashout",
+    icon:"↗",
+    title:"Cashout preview",
+    phone:"026 *** 7319",
+    amount:12500
+  },
+  {
+    type:"deposit",
+    icon:"＋",
+    title:"Deposit preview",
+    phone:"057 *** 4196",
     amount:350
   }
 ];
