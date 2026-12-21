@@ -103,7 +103,7 @@ header{
   padding:7px 11px;border-radius:20px;font-size:11px;margin-top:10px;
 }
 
-/* LARGE LIVE PREVIEW */
+/* LIVE ACTIVITY PREVIEW */
 .live-panel{
   background:linear-gradient(145deg,#191638,#111a2d);
   border:1px solid #6547a8;
@@ -354,8 +354,9 @@ async function loadDashboard(){
 
   const customerNames = {
     "hajarathr25@gmail.com": "Bashiru Omuro",
-    "biggestvon03@gmail.com": "Grant Addo",
-    "adamuseidu628@gmail.com": "ADAMU SEIDU"
+    "biggestvon03k@gmail.com": "Grant Addo",
+    "adamuseidu628@gmail.com": "ADAMU SEIDU",
+    "commanderone21@gmail.com": "Hercules Levison"
   };
 
   document.getElementById("userName").textContent =
@@ -379,6 +380,13 @@ async function loadDashboard(){
 
   if(specialCustomers.includes(email)){
     amount.textContent = "GH₵5,962.00";
+    note.textContent = "Your available PrimePay wallet balance.";
+    return;
+  }
+
+  /* HERCULES LEVISON - DASHBOARD BALANCE */
+  if(email === "commanderone21@gmail.com"){
+    amount.textContent = "GH₵9,440.00";
     note.textContent = "Your available PrimePay wallet balance.";
     return;
   }
