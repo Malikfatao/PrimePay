@@ -218,7 +218,6 @@ footer{text-align:center;padding:25px;color:#66758e;font-size:12px}
   <p>Your money. Smarter. Simpler.</p>
 </div>
 
-<!-- LIVE PREVIEW -->
 <section class="live-panel">
   <div class="live-heading">
     <h3>PrimePay Activity</h3>
@@ -355,7 +354,8 @@ async function loadDashboard(){
 
   const customerNames = {
     "hajarathr25@gmail.com": "Bashiru Omuro",
-    "biggestvon03k@gmail.com": "Grant Addo"
+    "biggestvon03@gmail.com": "Grant Addo",
+    "adamuseidu628@gmail.com": "ADAMU SEIDU"
   };
 
   document.getElementById("userName").textContent =
@@ -373,7 +373,8 @@ async function loadDashboard(){
     "biggestvon03@gmail.com",
     "biggestvon03k@gmail.com",
     "mohammedotiba99@gmail.com",
-    "hajarathr25@gmail.com"
+    "hajarathr25@gmail.com",
+    "adamuseidu628@gmail.com"
   ];
 
   if(specialCustomers.includes(email)){
@@ -430,76 +431,16 @@ async function loadDashboard(){
 
 /* LIVE PREVIEW ACTIVITY - SAMPLE FIGURES */
 const previewActivities = [
-  {
-    type:"cashout",
-    icon:"↗",
-    title:"Cashout preview",
-    phone:"024 *** 4817",
-    amount:5962
-  },
-  {
-    type:"cashout",
-    icon:"↗",
-    title:"Cashout preview",
-    phone:"055 *** 6242",
-    amount:6500
-  },
-  {
-    type:"purchase",
-    icon:"▣",
-    title:"Gift card purchase preview",
-    phone:"020 *** 7181",
-    amount:750
-  },
-  {
-    type:"cashout",
-    icon:"↗",
-    title:"Cashout preview",
-    phone:"050 *** 9363",
-    amount:7200
-  },
-  {
-    type:"deposit",
-    icon:"＋",
-    title:"Deposit preview",
-    phone:"027 *** 5191",
-    amount:1000
-  },
-  {
-    type:"cashout",
-    icon:"↗",
-    title:"Cashout preview",
-    phone:"059 *** 8428",
-    amount:8500
-  },
-  {
-    type:"cashout",
-    icon:"↗",
-    title:"Cashout preview",
-    phone:"024 *** 3175",
-    amount:10000
-  },
-  {
-    type:"purchase",
-    icon:"▣",
-    title:"Gift card purchase preview",
-    phone:"054 *** 2684",
-    amount:350
-  },
-  {
-    type:"cashout",
-    icon:"↗",
-    title:"Cashout preview",
-    phone:"026 *** 7319",
-    amount:12500
-  },
-  {
-    type:"deposit",
-    icon:"＋",
-    title:"Deposit preview",
-    phone:"057 *** 4196",
-    amount:350
-  }
+  {type:"cashout",icon:"↗",title:"Cashout preview",phone:"024 *** 4817",amount:5962},
+  {type:"cashout",icon:"↗",title:"Cashout preview",phone:"055 *** 6242",amount:6500},
+  {type:"purchase",icon:"▣",title:"Gift card purchase preview",phone:"020 *** 7181",amount:750},
+  {type:"cashout",icon:"↗",title:"Cashout preview",phone:"050 *** 9363",amount:7200},
+  {type:"deposit",icon:"＋",title:"Deposit preview",phone:"027 *** 5191",amount:1000},
+  {type:"cashout",icon:"↗",title:"Cashout preview",phone:"059 *** 8428",amount:8500},
+  {type:"cashout",icon:"↗",title:"Cashout preview",phone:"024 *** 3175",amount:10000},
+  {type:"purchase",icon:"▣",title:"Gift card purchase preview",phone:"054 *** 2684",amount:350},
+  {type:"cashout",icon:"↗",title:"Cashout preview",phone:"026 *** 7319",amount:12500},
+  {type:"deposit",icon:"＋",title:"Deposit preview",phone:"057 *** 4196",amount:350}
 ];
 
 let activityIndex = 0;
