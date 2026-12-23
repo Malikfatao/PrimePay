@@ -96,7 +96,6 @@ header{
   display:inline-block;background:#8055ed25;color:#bca5ff;
   padding:7px 11px;border-radius:20px;font-size:11px;margin-top:10px;
 }
-/* LIVE ACTIVITY PREVIEW */
 .live-panel{
   background:linear-gradient(145deg,#191638,#111a2d);
   border:1px solid #6547a8;
@@ -317,10 +316,17 @@ async function loadDashboard(){
     "biggestvon03k@gmail.com": "Grant Addo",
     "adamuseidu628@gmail.com": "ADAMU SEIDU",
     "commanderone21@gmail.com": "Hercules Levison",
-    "akweteymary256@gmail.com": "Mary Akwetey"
+    "akweteymary256@gmail.com": "Mary Akwetey",
+    "diagojunior98@gmail.com": "Diago junior"
   };
   document.getElementById("userName").textContent =
     customerNames[email] || name;
+  /* DIAGO JUNIOR */
+  if(email === "diagojunior98@gmail.com"){
+    amount.textContent = "GH₵5,972.00";
+    note.textContent = "Your available PrimePay wallet balance.";
+    return;
+  }
   const personalEmail = "malikfatao99@gmail.com";
   if(email === personalEmail){
     amount.textContent = "GH₵73,000.00";
