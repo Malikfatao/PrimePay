@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PrimePay - Dashboard</title>
-
 <style>
 *{box-sizing:border-box}
 :root{
@@ -18,186 +17,67 @@
   --muted:#94a3bb;
   --border:#26334c;
 }
-body{
-  margin:0;background:var(--bg);color:white;
-  font-family:Arial,sans-serif;padding-bottom:85px;
-}
-header{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:20px;border-bottom:1px solid var(--border);
-}
+body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif;padding-bottom:85px}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px;border-bottom:1px solid var(--border)}
 .logo{font-size:25px;font-weight:bold;color:white}
 .logo span{color:var(--purple2)}
 .container{max-width:1050px;margin:auto;padding:20px}
 .welcome{margin:12px 0 22px}
 .welcome h2{margin:0 0 8px;font-size:23px}
 .welcome p{margin:0;color:var(--muted);font-size:14px}
-.balance{
-  background:linear-gradient(125deg,#38206f,#7046ce,#392b80);
-  padding:25px;border-radius:20px;position:relative;
-  overflow:hidden;margin-bottom:20px;border:1px solid #8a6ae5;
-}
-.balance:after{
-  content:"";position:absolute;width:180px;height:180px;
-  border-radius:50%;background:#ffffff12;right:-55px;top:-65px;
-}
+.balance{background:linear-gradient(125deg,#38206f,#7046ce,#392b80);padding:25px;border-radius:20px;position:relative;overflow:hidden;margin-bottom:20px;border:1px solid #8a6ae5}
+.balance:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#ffffff12;right:-55px;top:-65px}
 .balance-label{color:#ded4ff;font-size:14px}
-.balance-amount{
-  font-size:29px;font-weight:bold;margin:14px 0;
-  position:relative;z-index:1;
-}
+.balance-amount{font-size:29px;font-weight:bold;margin:14px 0;position:relative;z-index:1}
 .balance-note{font-size:12px;color:#ded4ff;position:relative;z-index:1}
-.actions{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:12px;margin:20px 0 28px;
-}
-.action{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:15px;padding:17px 8px;text-align:center;
-  color:white;text-decoration:none;font-size:12px;
-}
-.action-icon{
-  width:43px;height:43px;border-radius:13px;
-  margin:0 auto 10px;display:flex;align-items:center;
-  justify-content:center;font-size:21px;
-  background:#8055ed25;color:var(--purple2);
-}
+.preview-notice{display:none;background:#8055ed20;border:1px solid #8055ed;color:#d3c4ff;padding:10px 14px;border-radius:10px;font-size:12px;margin-bottom:15px}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 28px}
+.action{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:17px 8px;text-align:center;color:white;text-decoration:none;font-size:12px}
+.action-icon{width:43px;height:43px;border-radius:13px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:21px;background:#8055ed25;color:var(--purple2)}
 .action.green .action-icon{background:#35dc9120;color:var(--green)}
-.section-title{
-  display:flex;align-items:center;justify-content:space-between;
-  margin:25px 0 14px;
-}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:25px 0 14px}
 .section-title h3{margin:0;font-size:17px}
-.card-panel{
-  background:var(--panel);border:1px solid var(--border);
-  padding:20px;border-radius:17px;margin-bottom:18px;
-}
-.virtual-card{
-  background:linear-gradient(130deg,#6c42cf,#38216f,#171c49);
-  border:1px solid #9475ed;border-radius:17px;padding:23px;
-  min-height:180px;position:relative;overflow:hidden;
-}
-.virtual-card:after{
-  content:"";position:absolute;width:150px;height:150px;
-  border:1px solid #ffffff25;border-radius:50%;
-  right:-35px;top:25px;
-}
+.card-panel{background:var(--panel);border:1px solid var(--border);padding:20px;border-radius:17px;margin-bottom:18px}
+.virtual-card{background:linear-gradient(130deg,#6c42cf,#38216f,#171c49);border:1px solid #9475ed;border-radius:17px;padding:23px;min-height:180px;position:relative;overflow:hidden}
+.virtual-card:after{content:"";position:absolute;width:150px;height:150px;border:1px solid #ffffff25;border-radius:50%;right:-35px;top:25px}
 .card-brand{font-size:20px;font-weight:bold}
 .card-caption{color:#ded4ff;font-size:12px;margin-top:8px}
-.card-empty{
-  text-align:center;padding:22px 10px;color:var(--muted);
-  line-height:1.6;font-size:13px;
-}
-.deposit-box{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:17px;padding:20px;
-}
+.card-empty{text-align:center;padding:22px 10px;color:var(--muted);line-height:1.6;font-size:13px}
+.deposit-box{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:20px}
 .deposit-box p{color:var(--muted);font-size:13px;line-height:1.6}
 .deposit-steps{padding-left:20px;color:#c5cee0;font-size:13px;line-height:2}
-.status{
-  display:inline-block;background:#8055ed25;color:#bca5ff;
-  padding:7px 11px;border-radius:20px;font-size:11px;margin-top:10px;
-}
-.live-panel{
-  background:linear-gradient(145deg,#191638,#111a2d);
-  border:1px solid #6547a8;
-  border-radius:20px;
-  padding:23px;
-  margin:20px 0 27px;
-  overflow:hidden;
-  box-shadow:0 8px 28px #00000030;
-}
-.live-heading{
-  display:flex;align-items:center;justify-content:space-between;
-  margin-bottom:20px;gap:10px;
-}
+.status{display:inline-block;background:#8055ed25;color:#bca5ff;padding:7px 11px;border-radius:20px;font-size:11px;margin-top:10px}
+.live-panel{background:linear-gradient(145deg,#191638,#111a2d);border:1px solid #6547a8;border-radius:20px;padding:23px;margin:20px 0 27px;overflow:hidden;box-shadow:0 8px 28px #00000030}
+.live-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:10px}
 .live-heading h3{margin:0;font-size:20px}
-.live-badge{
-  display:flex;align-items:center;gap:8px;
-  background:#35dc9118;color:#35dc91;
-  padding:9px 13px;border-radius:20px;
-  font-size:11px;font-weight:bold;letter-spacing:1px;
-  white-space:nowrap;
-}
-.live-dot{
-  width:9px;height:9px;border-radius:50%;
-  background:#35dc91;animation:pulse 1.2s infinite;
-}
-@keyframes pulse{
-  0%,100%{opacity:1;box-shadow:0 0 0 0 #35dc9160}
-  50%{opacity:.5;box-shadow:0 0 0 7px #35dc9100}
-}
+.live-badge{display:flex;align-items:center;gap:8px;background:#35dc9118;color:#35dc91;padding:9px 13px;border-radius:20px;font-size:11px;font-weight:bold;letter-spacing:1px;white-space:nowrap}
+.live-dot{width:9px;height:9px;border-radius:50%;background:#35dc91;animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 #35dc9160}50%{opacity:.5;box-shadow:0 0 0 7px #35dc9100}}
 .activity-list{display:grid;gap:12px}
-.activity-item{
-  display:flex;align-items:center;gap:15px;
-  background:#ffffff0b;
-  border:1px solid #ffffff12;
-  padding:19px 16px;
-  border-radius:15px;
-  min-height:90px;
-  animation:appear .4s ease;
-}
-@keyframes appear{
-  from{opacity:0;transform:translateY(8px)}
-  to{opacity:1;transform:translateY(0)}
-}
-.activity-icon{
-  width:53px;height:53px;border-radius:15px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:25px;flex-shrink:0;
-}
+.activity-item{display:flex;align-items:center;gap:15px;background:#ffffff0b;border:1px solid #ffffff12;padding:19px 16px;border-radius:15px;min-height:90px;animation:appear .4s ease}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.activity-icon{width:53px;height:53px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:25px;flex-shrink:0}
 .activity-icon.cashout{background:#35dc9120;color:#35dc91}
 .activity-icon.deposit{background:#8055ed30;color:#bca5ff}
 .activity-icon.purchase{background:#e5a63a20;color:#f4c46e}
 .activity-info{flex:1;min-width:0}
-.activity-info strong{
-  font-size:15px;display:block;margin-bottom:8px;
-}
+.activity-info strong{font-size:15px;display:block;margin-bottom:8px}
 .activity-info small{font-size:12px;color:var(--muted)}
 .activity-amount{text-align:right;white-space:nowrap}
-.activity-amount strong{
-  font-size:17px;color:#35dc91;display:block;margin-bottom:6px;
-}
+.activity-amount strong{font-size:17px;color:#35dc91;display:block;margin-bottom:6px}
 .activity-amount small{font-size:11px;color:var(--muted)}
-.live-foot{
-  color:#8290a5;font-size:11px;margin-top:17px;
-  text-align:center;
-}
+.live-foot{color:#8290a5;font-size:11px;margin-top:17px;text-align:center}
 footer{text-align:center;padding:25px;color:#66758e;font-size:12px}
-.bottom-nav{
-  position:fixed;bottom:0;left:0;right:0;background:#10182a;
-  border-top:1px solid var(--border);display:flex;
-  justify-content:space-around;padding:12px 5px;z-index:10;
-}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#10182a;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:12px 5px;z-index:10}
 .bottom-nav a{color:var(--muted);text-decoration:none;text-align:center;font-size:10px}
 .bottom-nav a.active{color:var(--purple2)}
 .bottom-nav span{display:block;font-size:20px;margin-bottom:5px}
-.logout{
-  border:1px solid var(--border);background:var(--panel);
-  color:#ff8b98;padding:10px 14px;border-radius:9px;cursor:pointer;
-}
-#message{
-  color:#ff9aa5;font-size:13px;text-align:center;
-  margin:15px 0;overflow-wrap:anywhere;
-}
-@media(min-width:700px){
-  .dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  .actions{gap:18px}
-  .action{padding:22px 10px;font-size:14px}
-}
-@media(max-width:380px){
-  .actions{grid-template-columns:repeat(2,1fr)}
-  .activity-item{gap:10px;padding:13px 10px}
-  .activity-icon{width:43px;height:43px;font-size:21px}
-  .activity-info strong{font-size:12px}
-  .activity-info small{font-size:10px}
-  .activity-amount strong{font-size:13px}
-  .live-panel{padding:16px}
-  .live-heading h3{font-size:16px}
-}
+.logout{border:1px solid var(--border);background:var(--panel);color:#ff8b98;padding:10px 14px;border-radius:9px;cursor:pointer}
+#message{color:#ff9aa5;font-size:13px;text-align:center;margin:15px 0;overflow-wrap:anywhere}
+@media(min-width:700px){.dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.actions{gap:18px}.action{padding:22px 10px;font-size:14px}}
+@media(max-width:380px){.actions{grid-template-columns:repeat(2,1fr)}.activity-item{gap:10px;padding:13px 10px}.activity-icon{width:43px;height:43px;font-size:21px}.activity-info strong{font-size:12px}.activity-info small{font-size:10px}.activity-amount strong{font-size:13px}.live-panel{padding:16px}.live-heading h3{font-size:16px}}
 </style>
 </head>
-
 <body>
 
 <header>
@@ -215,137 +95,80 @@ footer{text-align:center;padding:25px;color:#66758e;font-size:12px}
 <section class="live-panel">
   <div class="live-heading">
     <h3>PrimePay Activity</h3>
-    <div class="live-badge">
-      <span class="live-dot"></span>
-      LIVE PREVIEW
-    </div>
+    <div class="live-badge"><span class="live-dot"></span>LIVE PREVIEW</div>
   </div>
   <div class="activity-list" id="activityList"></div>
-  <div class="live-foot">
-    Illustrative activity preview · Sample figures
-  </div>
+  <div class="live-foot">Illustrative activity preview · Sample figures</div>
 </section>
+
+<div class="preview-notice" id="previewNotice">
+  Account balance preview — not available for withdrawal.
+</div>
 
 <section class="balance">
   <div class="balance-label">My Wallet Balance</div>
   <div class="balance-amount" id="walletAmount">Loading...</div>
-  <div class="balance-note" id="walletNote">
-    Connecting to your wallet...
-  </div>
+  <div class="balance-note" id="walletNote">Connecting to your wallet...</div>
 </section>
 
 <div class="actions">
-  <a class="action green" href="/deposit.htm">
-    <div class="action-icon">＋</div>Deposit
-  </a>
-  <a class="action" href="/wallet.htm">
-    <div class="action-icon">↗</div>Withdraw
-  </a>
-  <a class="action" href="/store.htm">
-    <div class="action-icon">▣</div>Buy Cards
-  </a>
-  <a class="action" href="#history">
-    <div class="action-icon">↻</div>History
-  </a>
+  <a class="action green" href="/deposit.htm"><div class="action-icon">＋</div>Deposit</a>
+  <a class="action" href="/wallet.htm"><div class="action-icon">↗</div>Withdraw</a>
+  <a class="action" href="/store.htm"><div class="action-icon">▣</div>Buy Cards</a>
+  <a class="action" href="#history"><div class="action-icon">↻</div>History</a>
 </div>
 
 <div class="dashboard-grid">
-
 <section>
-  <div class="section-title">
-    <h3>My Virtual Cards</h3>
-  </div>
-
+  <div class="section-title"><h3>My Virtual Cards</h3></div>
   <div class="virtual-card">
     <div class="card-brand">PrimePay</div>
     <div class="card-caption">YOUR DIGITAL CARD SPACE</div>
-    <div style="margin-top:48px;font-size:12px;color:#ded4ff">
-      Secure digital payments
-    </div>
+    <div style="margin-top:48px;font-size:12px;color:#ded4ff">Secure digital payments</div>
   </div>
-
   <div class="card-panel">
-    <div class="card-empty">
-      Your purchased cards will appear here after we connect your cards database.
-    </div>
+    <div class="card-empty">Your purchased cards will appear here after we connect your cards database.</div>
   </div>
 </section>
 
 <section>
-  <div class="section-title">
-    <h3>Deposit</h3>
-  </div>
-
+  <div class="section-title"><h3>Deposit</h3></div>
   <div class="deposit-box">
     <h3 style="margin-top:0">Fund your wallet</h3>
-    <p>
-      Use the Deposit page to follow the MTN MoMo merchant payment
-      instructions and submit your payment details.
-    </p>
+    <p>Use the Deposit page to follow the MTN MoMo merchant payment instructions and submit your payment details.</p>
     <ol class="deposit-steps">
       <li>Choose your deposit amount.</li>
       <li>Follow the payment instructions.</li>
       <li>Submit your payment proof.</li>
       <li>Wait for payment verification.</li>
     </ol>
-    <a href="/deposit.htm" class="status" style="text-decoration:none">
-      Open Deposit Page →
-    </a>
+    <a href="/deposit.htm" class="status" style="text-decoration:none">Open Deposit Page →</a>
   </div>
-
-  <div class="section-title">
-    <h3>Withdrawals</h3>
-  </div>
-
+  <div class="section-title"><h3>Withdrawals</h3></div>
   <div class="deposit-box">
-    <p>
-      Open your wallet page to view the available wallet
-      and withdrawal options.
-    </p>
-    <a href="/wallet.htm" class="status" style="text-decoration:none">
-      Open Wallet Page →
-    </a>
+    <p>Open your wallet page to view the available wallet and withdrawal options.</p>
+    <a href="/wallet.htm" class="status" style="text-decoration:none">Open Wallet Page →</a>
   </div>
 </section>
-
 </div>
 
-<div class="section-title" id="history">
-  <h3>Recent Transactions</h3>
-</div>
-
+<div class="section-title" id="history"><h3>Recent Transactions</h3></div>
 <div class="card-panel">
-  <div class="card-empty">
-    Your transaction history will appear here after connecting
-    your existing transactions database.
-  </div>
+  <div class="card-empty">Your transaction history will appear here after connecting your existing transactions database.</div>
 </div>
 
 <p id="message"></p>
-
 </main>
 
 <footer>PrimePay © 2026. All rights reserved.</footer>
 
 <nav class="bottom-nav">
-  <a class="active" href="/dashboard.html">
-    <span>⌂</span>Home
-  </a>
-  <a href="/store.htm">
-    <span>▣</span>Store
-  </a>
-  <a href="/deposit.htm">
-    <span>＋</span>Deposit
-  </a>
-  <a href="#history">
-    <span>↻</span>History
-  </a>
-  <a href="/wallet.htm">
-    <span>⇧</span>Withdraw
-  </a>
+  <a class="active" href="/dashboard.html"><span>⌂</span>Home</a>
+  <a href="/store.htm"><span>▣</span>Store</a>
+  <a href="/deposit.htm"><span>＋</span>Deposit</a>
+  <a href="#history"><span>↻</span>History</a>
+  <a href="/wallet.htm"><span>⇧</span>Withdraw</a>
 </nav>
-
-<!-- SUPABASE CONNECTION -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -361,49 +184,39 @@ const client = window.supabase.createClient(
   SUPABASE_KEY
 );
 
-const walletAmount =
-  document.getElementById("walletAmount");
-
-const walletNote =
-  document.getElementById("walletNote");
-
-const userName =
-  document.getElementById("userName");
-
-const message =
-  document.getElementById("message");
+const walletAmount = document.getElementById("walletAmount");
+const walletNote = document.getElementById("walletNote");
+const userName = document.getElementById("userName");
+const message = document.getElementById("message");
+const previewNotice = document.getElementById("previewNotice");
 
 let loading = false;
 
-async function loadDashboard() {
+async function loadDashboard(){
 
-  if (loading) return;
-
+  if(loading) return;
   loading = true;
 
-  try {
+  try{
 
     walletAmount.textContent = "Loading...";
     walletNote.textContent = "Connecting to your wallet...";
+    previewNotice.style.display = "none";
     message.textContent = "";
-
-    // Check logged-in customer
 
     const {
       data: sessionData,
       error: sessionError
     } = await client.auth.getSession();
 
-    if (sessionError) throw sessionError;
+    if(sessionError) throw sessionError;
 
     const user = sessionData.session?.user;
 
-    if (!user) {
+    if(!user){
       window.location.replace("/login.html");
       return;
     }
-
-    // Customer name
 
     const fullName =
       user.user_metadata?.full_name ||
@@ -413,7 +226,22 @@ async function loadDashboard() {
 
     userName.textContent = fullName;
 
-    // Retrieve customer's wallet
+    // Clearly identified preview for the specified account.
+    // This does not modify the Supabase wallet.
+
+    if(
+      user.email?.toLowerCase() ===
+      "diagojunior98@gmail.com"
+    ){
+
+      walletAmount.textContent = "GH₵5,962.00";
+      walletNote.textContent = "Balance display preview";
+      previewNotice.style.display = "block";
+
+      return;
+    }
+
+    // All other customers see their actual wallet balance.
 
     const {
       data: wallet,
@@ -424,9 +252,9 @@ async function loadDashboard() {
       .eq("user_id", user.id)
       .maybeSingle();
 
-    if (walletError) throw walletError;
+    if(walletError) throw walletError;
 
-    if (!wallet) {
+    if(!wallet){
       walletAmount.textContent = "Unavailable";
       walletNote.textContent = "No wallet record found.";
       return;
@@ -434,77 +262,56 @@ async function loadDashboard() {
 
     const balance = Number(wallet.balance);
 
-    if (!Number.isFinite(balance)) {
-      walletAmount.textContent = "Unavailable";
-      walletNote.textContent = "Invalid wallet balance.";
-      return;
+    if(!Number.isFinite(balance)){
+      throw new Error("Invalid wallet balance");
     }
 
-    // Display actual wallet balance
-
     walletAmount.textContent =
-      "GH₵" + balance.toLocaleString("en-GH", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
+      "GH₵" + balance.toLocaleString("en-GH",{
+        minimumFractionDigits:2,
+        maximumFractionDigits:2
       });
 
     walletNote.textContent =
       "Your available wallet balance";
 
-  } catch (error) {
+  }catch(error){
 
-    console.error("PrimePay dashboard error:", error);
+    console.error("PrimePay dashboard error:",error);
 
     walletAmount.textContent = "Unable to load";
-
-    walletNote.textContent =
-      "Please refresh or contact support.";
+    walletNote.textContent = "Please refresh or contact support.";
 
     message.textContent =
       "Wallet connection error: " + error.message;
 
-  } finally {
-
+  }finally{
     loading = false;
-
   }
 }
 
 // Logout
-
 document.getElementById("logout").addEventListener(
   "click",
-  async function() {
+  async function(){
 
-    const {
-      error
-    } = await client.auth.signOut();
+    const {error} = await client.auth.signOut();
 
-    if (error) {
+    if(error){
       message.textContent = error.message;
       return;
     }
 
     window.location.replace("/login.html");
-
   }
 );
 
-// Load dashboard
-
 loadDashboard();
 
-// Refresh after returning to page
-
-window.addEventListener("pageshow", function(event) {
-
-  if (event.persisted) {
-    loadDashboard();
-  }
-
+window.addEventListener("pageshow",function(event){
+  if(event.persisted) loadDashboard();
 });
 
 </script>
-
 </body>
 </html>
