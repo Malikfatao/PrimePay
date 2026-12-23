@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PrimePay - Dashboard</title>
+
 <style>
 *{box-sizing:border-box}
 :root{
@@ -192,16 +194,21 @@ footer{text-align:center;padding:25px;color:#66758e;font-size:12px}
 }
 </style>
 </head>
+
 <body>
+
 <header>
   <div class="logo">Prime<span>Pay</span></div>
   <button class="logout" id="logout">Logout</button>
 </header>
+
 <main class="container">
+
 <div class="welcome">
   <h2>Welcome, <span id="userName">User</span> 👋</h2>
   <p>Your money. Smarter. Simpler.</p>
 </div>
+
 <section class="live-panel">
   <div class="live-heading">
     <h3>PrimePay Activity</h3>
@@ -215,11 +222,13 @@ footer{text-align:center;padding:25px;color:#66758e;font-size:12px}
     Illustrative activity preview · Sample figures
   </div>
 </section>
+
 <section class="balance">
   <div class="balance-label">My Wallet Balance</div>
   <div class="balance-amount" id="walletAmount">Loading...</div>
   <div class="balance-note" id="walletNote">Connecting to your wallet...</div>
 </section>
+
 <div class="actions">
   <a class="action green" href="/deposit.htm">
     <div class="action-icon">＋</div>Deposit
@@ -234,9 +243,12 @@ footer{text-align:center;padding:25px;color:#66758e;font-size:12px}
     <div class="action-icon">↻</div>History
   </a>
 </div>
+
 <div class="dashboard-grid">
+
 <section>
   <div class="section-title"><h3>My Virtual Cards</h3></div>
+
   <div class="virtual-card">
     <div class="card-brand">PrimePay</div>
     <div class="card-caption">YOUR DIGITAL CARD SPACE</div>
@@ -244,14 +256,17 @@ footer{text-align:center;padding:25px;color:#66758e;font-size:12px}
       Secure digital payments
     </div>
   </div>
+
   <div class="card-panel">
     <div class="card-empty">
       Your purchased cards will appear here after we connect your cards database.
     </div>
   </div>
 </section>
+
 <section>
   <div class="section-title"><h3>Deposit</h3></div>
+
   <div class="deposit-box">
     <h3 style="margin-top:0">Fund your wallet</h3>
     <p>Use the Deposit page to follow the MTN MoMo merchant payment instructions and submit your payment details.</p>
@@ -263,24 +278,33 @@ footer{text-align:center;padding:25px;color:#66758e;font-size:12px}
     </ol>
     <a href="/deposit.htm" class="status" style="text-decoration:none">Open Deposit Page →</a>
   </div>
+
   <div class="section-title"><h3>Withdrawals</h3></div>
+
   <div class="deposit-box">
     <p>Open your wallet page to view the available wallet and withdrawal options.</p>
     <a href="/wallet.htm" class="status" style="text-decoration:none">Open Wallet Page →</a>
   </div>
 </section>
+
 </div>
+
 <div class="section-title" id="history">
   <h3>Recent Transactions</h3>
 </div>
+
 <div class="card-panel">
   <div class="card-empty">
     Your transaction history will appear here after connecting your existing transactions database.
   </div>
 </div>
+
 <p id="message"></p>
+
 </main>
+
 <footer>PrimePay © 2026. All rights reserved.</footer>
+
 <nav class="bottom-nav">
   <a class="active" href="/dashboard.html"><span>⌂</span>Home</a>
   <a href="/store.htm"><span>▣</span>Store</a>
@@ -288,3 +312,136 @@ footer{text-align:center;padding:25px;color:#66758e;font-size:12px}
   <a href="#history"><span>↻</span>History</a>
   <a href="/wallet.htm"><span>⇧</span>Withdraw</a>
 </nav>
+
+<!-- SUPABASE CONNECTION -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL =
+  "https://dvwcgdlbovmekrnkkqbf.supabase.co";
+
+// IMPORTANT: Replace this with the existing
+// Supabase publishable/anon key from your project.
+const SUPABASE_KEY = "PASTE_YOUR_EXISTING_SUPABASE_PUBLISHABLE_KEY_HERE";
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const walletAmount = document.getElementById("walletAmount");
+const walletNote = document.getElementById("walletNote");
+const userName = document.getElementById("userName");
+const message = document.getElementById("message");
+
+let loading = false;
+
+async function loadDashboard() {
+
+  if (loading) return;
+  loading = true;
+
+  try {
+
+    walletAmount.textContent = "Loading...";
+    walletNote.textContent = "Connecting to your wallet...";
+    message.textContent = "";
+
+    const { data: sessionData, error: sessionError } =
+      await client.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    const user = sessionData.session?.user;
+
+    if (!user) {
+      window.location.replace("/login.html");
+      return;
+    }
+
+    // Customer name
+    const fullName =
+      user.user_metadata?.full_name ||
+      user.user_metadata?.name ||
+      user.email?.split("@")[0] ||
+      "User";
+
+    userName.textContent = fullName;
+
+    // Load the authenticated customer's wallet
+    const { data: wallet, error: walletError } =
+      await client
+        .from("wallets")
+        .select("balance")
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+    if (walletError) throw walletError;
+
+    if (!wallet) {
+      walletAmount.textContent = "Unavailable";
+      walletNote.textContent = "No wallet record found.";
+      return;
+    }
+
+    const balance = Number(wallet.balance);
+
+    if (!Number.isFinite(balance)) {
+      walletAmount.textContent = "Unavailable";
+      walletNote.textContent = "Invalid wallet balance.";
+      return;
+    }
+
+    walletAmount.textContent =
+      "GH₵" + balance.toLocaleString("en-GH", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+
+    walletNote.textContent = "Your available wallet balance";
+
+  } catch (error) {
+
+    console.error("PrimePay dashboard error:", error);
+
+    walletAmount.textContent = "Unable to load";
+    walletNote.textContent = "Please refresh or contact support.";
+
+    message.textContent =
+      "Dashboard error: " + error.message;
+
+  } finally {
+    loading = false;
+  }
+}
+
+// Logout
+document.getElementById("logout").addEventListener(
+  "click",
+  async function() {
+
+    const { error } = await client.auth.signOut();
+
+    if (error) {
+      message.textContent = error.message;
+      return;
+    }
+
+    window.location.replace("/login.html");
+  }
+);
+
+// Load dashboard
+loadDashboard();
+
+// Refresh when returning to dashboard
+window.addEventListener("pageshow", function(event) {
+  if (event.persisted) {
+    loadDashboard();
+  }
+});
+
+</script>
+
+</body>
+</html>
