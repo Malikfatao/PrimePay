@@ -46,7 +46,7 @@ header{
   font-size:29px;font-weight:bold;margin:14px 0;
   position:relative;z-index:1;
 }
-.balance-note{font-size:12px;color:#ded4ff}
+.balance-note{font-size:12px;color:#ded4ff;position:relative;z-index:1}
 .actions{
   display:grid;grid-template-columns:repeat(4,1fr);
   gap:12px;margin:20px 0 28px;
@@ -176,7 +176,10 @@ footer{text-align:center;padding:25px;color:#66758e;font-size:12px}
   border:1px solid var(--border);background:var(--panel);
   color:#ff8b98;padding:10px 14px;border-radius:9px;cursor:pointer;
 }
-#message{color:#ff9aa5;font-size:13px;text-align:center;margin:15px 0}
+#message{
+  color:#ff9aa5;font-size:13px;text-align:center;
+  margin:15px 0;overflow-wrap:anywhere;
+}
 @media(min-width:700px){
   .dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
   .actions{gap:18px}
@@ -226,7 +229,9 @@ footer{text-align:center;padding:25px;color:#66758e;font-size:12px}
 <section class="balance">
   <div class="balance-label">My Wallet Balance</div>
   <div class="balance-amount" id="walletAmount">Loading...</div>
-  <div class="balance-note" id="walletNote">Connecting to your wallet...</div>
+  <div class="balance-note" id="walletNote">
+    Connecting to your wallet...
+  </div>
 </section>
 
 <div class="actions">
@@ -247,7 +252,9 @@ footer{text-align:center;padding:25px;color:#66758e;font-size:12px}
 <div class="dashboard-grid">
 
 <section>
-  <div class="section-title"><h3>My Virtual Cards</h3></div>
+  <div class="section-title">
+    <h3>My Virtual Cards</h3>
+  </div>
 
   <div class="virtual-card">
     <div class="card-brand">PrimePay</div>
@@ -265,25 +272,39 @@ footer{text-align:center;padding:25px;color:#66758e;font-size:12px}
 </section>
 
 <section>
-  <div class="section-title"><h3>Deposit</h3></div>
+  <div class="section-title">
+    <h3>Deposit</h3>
+  </div>
 
   <div class="deposit-box">
     <h3 style="margin-top:0">Fund your wallet</h3>
-    <p>Use the Deposit page to follow the MTN MoMo merchant payment instructions and submit your payment details.</p>
+    <p>
+      Use the Deposit page to follow the MTN MoMo merchant payment
+      instructions and submit your payment details.
+    </p>
     <ol class="deposit-steps">
       <li>Choose your deposit amount.</li>
       <li>Follow the payment instructions.</li>
       <li>Submit your payment proof.</li>
       <li>Wait for payment verification.</li>
     </ol>
-    <a href="/deposit.htm" class="status" style="text-decoration:none">Open Deposit Page →</a>
+    <a href="/deposit.htm" class="status" style="text-decoration:none">
+      Open Deposit Page →
+    </a>
   </div>
 
-  <div class="section-title"><h3>Withdrawals</h3></div>
+  <div class="section-title">
+    <h3>Withdrawals</h3>
+  </div>
 
   <div class="deposit-box">
-    <p>Open your wallet page to view the available wallet and withdrawal options.</p>
-    <a href="/wallet.htm" class="status" style="text-decoration:none">Open Wallet Page →</a>
+    <p>
+      Open your wallet page to view the available wallet
+      and withdrawal options.
+    </p>
+    <a href="/wallet.htm" class="status" style="text-decoration:none">
+      Open Wallet Page →
+    </a>
   </div>
 </section>
 
@@ -295,7 +316,8 @@ footer{text-align:center;padding:25px;color:#66758e;font-size:12px}
 
 <div class="card-panel">
   <div class="card-empty">
-    Your transaction history will appear here after connecting your existing transactions database.
+    Your transaction history will appear here after connecting
+    your existing transactions database.
   </div>
 </div>
 
@@ -306,39 +328,57 @@ footer{text-align:center;padding:25px;color:#66758e;font-size:12px}
 <footer>PrimePay © 2026. All rights reserved.</footer>
 
 <nav class="bottom-nav">
-  <a class="active" href="/dashboard.html"><span>⌂</span>Home</a>
-  <a href="/store.htm"><span>▣</span>Store</a>
-  <a href="/deposit.htm"><span>＋</span>Deposit</a>
-  <a href="#history"><span>↻</span>History</a>
-  <a href="/wallet.htm"><span>⇧</span>Withdraw</a>
+  <a class="active" href="/dashboard.html">
+    <span>⌂</span>Home
+  </a>
+  <a href="/store.htm">
+    <span>▣</span>Store
+  </a>
+  <a href="/deposit.htm">
+    <span>＋</span>Deposit
+  </a>
+  <a href="#history">
+    <span>↻</span>History
+  </a>
+  <a href="/wallet.htm">
+    <span>⇧</span>Withdraw
+  </a>
 </nav>
 
 <!-- SUPABASE CONNECTION -->
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 const SUPABASE_URL =
   "https://dvwcgdlbovmekrnkkqbf.supabase.co";
 
-// IMPORTANT: Replace this with the existing
-// Supabase publishable/anon key from your project.
-const SUPABASE_KEY = "PASTE_YOUR_EXISTING_SUPABASE_PUBLISHABLE_KEY_HERE";
+const SUPABASE_KEY =
+  "sb_publishable_CoX-AT53uO_TS1JFSc0YOA_JSIFhV3Y";
 
 const client = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
 
-const walletAmount = document.getElementById("walletAmount");
-const walletNote = document.getElementById("walletNote");
-const userName = document.getElementById("userName");
-const message = document.getElementById("message");
+const walletAmount =
+  document.getElementById("walletAmount");
+
+const walletNote =
+  document.getElementById("walletNote");
+
+const userName =
+  document.getElementById("userName");
+
+const message =
+  document.getElementById("message");
 
 let loading = false;
 
 async function loadDashboard() {
 
   if (loading) return;
+
   loading = true;
 
   try {
@@ -347,8 +387,12 @@ async function loadDashboard() {
     walletNote.textContent = "Connecting to your wallet...";
     message.textContent = "";
 
-    const { data: sessionData, error: sessionError } =
-      await client.auth.getSession();
+    // Check logged-in customer
+
+    const {
+      data: sessionData,
+      error: sessionError
+    } = await client.auth.getSession();
 
     if (sessionError) throw sessionError;
 
@@ -360,6 +404,7 @@ async function loadDashboard() {
     }
 
     // Customer name
+
     const fullName =
       user.user_metadata?.full_name ||
       user.user_metadata?.name ||
@@ -368,13 +413,16 @@ async function loadDashboard() {
 
     userName.textContent = fullName;
 
-    // Load the authenticated customer's wallet
-    const { data: wallet, error: walletError } =
-      await client
-        .from("wallets")
-        .select("balance")
-        .eq("user_id", user.id)
-        .maybeSingle();
+    // Retrieve customer's wallet
+
+    const {
+      data: wallet,
+      error: walletError
+    } = await client
+      .from("wallets")
+      .select("balance")
+      .eq("user_id", user.id)
+      .maybeSingle();
 
     if (walletError) throw walletError;
 
@@ -392,35 +440,45 @@ async function loadDashboard() {
       return;
     }
 
+    // Display actual wallet balance
+
     walletAmount.textContent =
       "GH₵" + balance.toLocaleString("en-GH", {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
       });
 
-    walletNote.textContent = "Your available wallet balance";
+    walletNote.textContent =
+      "Your available wallet balance";
 
   } catch (error) {
 
     console.error("PrimePay dashboard error:", error);
 
     walletAmount.textContent = "Unable to load";
-    walletNote.textContent = "Please refresh or contact support.";
+
+    walletNote.textContent =
+      "Please refresh or contact support.";
 
     message.textContent =
-      "Dashboard error: " + error.message;
+      "Wallet connection error: " + error.message;
 
   } finally {
+
     loading = false;
+
   }
 }
 
 // Logout
+
 document.getElementById("logout").addEventListener(
   "click",
   async function() {
 
-    const { error } = await client.auth.signOut();
+    const {
+      error
+    } = await client.auth.signOut();
 
     if (error) {
       message.textContent = error.message;
@@ -428,17 +486,22 @@ document.getElementById("logout").addEventListener(
     }
 
     window.location.replace("/login.html");
+
   }
 );
 
 // Load dashboard
+
 loadDashboard();
 
-// Refresh when returning to dashboard
+// Refresh after returning to page
+
 window.addEventListener("pageshow", function(event) {
+
   if (event.persisted) {
     loadDashboard();
   }
+
 });
 
 </script>
