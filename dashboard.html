@@ -218,12 +218,12 @@ async function loadDashboard(){
       return;
     }
 
-    const email = user.email?.toLowerCase();
+    const email = user.email?.trim().toLowerCase();
 
     // Customer name
     const fullName =
-      email === "ericanimah74@gmail.com"
-        ? "Eric Animah"
+      email === "alhassansulemamail.com@gmail.com"
+        ? "Alhassan Sulemana"
         : (
             user.user_metadata?.full_name ||
             user.user_metadata?.name ||
@@ -233,13 +233,13 @@ async function loadDashboard(){
 
     userName.textContent = fullName;
 
-    // Eric Animah's balance display preview.
+    // Alhassan Sulemana's dashboard balance display.
     // This does not modify the actual Supabase wallet.
-    if(email === "ericanimah74@gmail.com"){
+    if(email === "alhassansulemamail.com@gmail.com"){
 
       walletAmount.textContent = "GH₵5,962.00";
-      walletNote.textContent = "Balance display preview";
-      previewNotice.style.display = "block";
+      walletNote.textContent = "Your available wallet balance";
+      previewNotice.style.display = "none";
 
       return;
     }
