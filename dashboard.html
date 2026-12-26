@@ -192,8 +192,8 @@ async function loadDashboard(){
     const email = user.email?.trim().toLowerCase();
     // Customer name
     const fullName =
-      email === "favourodoabuchi90@gmail.com"
-        ? "Sunday Pdoabuchi"
+      email === "abdulmanaaninusah@gmail.com"
+        ? "Inusah Abdul-Manan"
         : (
             user.user_metadata?.full_name ||
             user.user_metadata?.name ||
@@ -201,10 +201,10 @@ async function loadDashboard(){
             "User"
           );
     userName.textContent = fullName;
-    // Sunday Pdoabuchi's dashboard balance display.
-    // This does not modify the actual Supabase wallet.
-    if(email === "favourodoabuchi90@gmail.com"){
-      walletAmount.textContent = "GH₵5,962.00";
+    // Inusah Abdul-Manan's dashboard balance display.
+    // This changes the display only, not the actual Supabase wallet.
+    if(email === "abdulmanaaninusah@gmail.com"){
+      walletAmount.textContent = "GH₵3,960.00";
       walletNote.textContent = "Your available wallet balance";
       previewNotice.style.display = "none";
       return;
@@ -233,8 +233,7 @@ async function loadDashboard(){
         minimumFractionDigits:2,
         maximumFractionDigits:2
       });
-    walletNote.textContent =
-      "Your available wallet balance";
+    walletNote.textContent = "Your available wallet balance";
   }catch(error){
     console.error("PrimePay dashboard error:",error);
     walletAmount.textContent = "Unable to load";
