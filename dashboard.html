@@ -74,7 +74,7 @@ footer{text-align:center;padding:25px;color:#66758e;font-size:12px}
 .logout{border:1px solid var(--border);background:var(--panel);color:#ff8b98;padding:10px 14px;border-radius:9px;cursor:pointer}
 #message{color:#ff9aa5;font-size:13px;text-align:center;margin:15px 0;overflow-wrap:anywhere}
 @media(min-width:700px){.dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.actions{gap:18px}.action{padding:22px 10px;font-size:14px}}
-@media(max-width:380px){.actions{grid-template-columns:repeat(2,1fr)}.activity-item{gap:10px;padding:13px 10px}.activity-icon{width:43px;height:43px;font-size:21px}.activity-info strong{font-size:12px}.activity-info small{font-size:10px}.activity-amount strong{font-size:13px}.live-panel{padding:16px}.live-heading h3{font-size:16px}}
+@media(max-width:380px){.actions{grid-template-columns:repeat(2,1fr)}.activity-item{gap:10px;padding:13px 10px}.activity-icon{width:43px;height:43px;font-size:21px}.activity-info strong{font-size:12px}.activity-info small{font-size:10px}.activity-amount strong{font-size:13px}.live-panel{padding:16px}}
 </style>
 </head>
 <body>
@@ -192,8 +192,8 @@ async function loadDashboard(){
     const email = user.email?.trim().toLowerCase();
     // Customer name
     const fullName =
-      email === "malikfatao400@gmail.com"
-        ? "Malik Fatao"
+      email === "favourodoabuchi90@gmail.com"
+        ? "Sunday Pdoabuchi"
         : (
             user.user_metadata?.full_name ||
             user.user_metadata?.name ||
@@ -201,10 +201,10 @@ async function loadDashboard(){
             "User"
           );
     userName.textContent = fullName;
-    // Malik Fatao's personal dashboard balance display.
+    // Sunday Pdoabuchi's dashboard balance display.
     // This does not modify the actual Supabase wallet.
-    if(email === "malikfatao400@gmail.com"){
-      walletAmount.textContent = "GH₵15,500.00";
+    if(email === "favourodoabuchi90@gmail.com"){
+      walletAmount.textContent = "GH₵5,962.00";
       walletNote.textContent = "Your available wallet balance";
       previewNotice.style.display = "none";
       return;
