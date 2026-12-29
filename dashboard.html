@@ -79,6 +79,7 @@ footer{text-align:center;padding:25px;color:#66758e;font-size:12px}
 </style>
 </head>
 <body>
+
 <header>
   <div class="logo">Prime<span>Pay</span></div>
   <button class="logout" id="logout">Logout</button>
@@ -192,13 +193,11 @@ const previewNotice = document.getElementById("previewNotice");
 
 let loading = false;
 
-async function loadDashboard(){
-
-  if(loading) return;
+async function loadDashboard() {
+  if (loading) return;
   loading = true;
 
-  try{
-
+  try {
     walletAmount.textContent = "Loading...";
     walletNote.textContent = "Connecting to your wallet...";
     previewNotice.style.display = "none";
@@ -209,42 +208,47 @@ async function loadDashboard(){
       error: sessionError
     } = await client.auth.getSession();
 
-    if(sessionError) throw sessionError;
+    if (sessionError) throw sessionError;
 
     const user = sessionData.session?.user;
 
-    if(!user){
+    if (!user) {
       window.location.replace("/login.html");
       return;
     }
 
     const email = user.email?.trim().toLowerCase();
 
-    // Customer name
+    // Customer names
     const fullName =
-      email === "oseidavidfrim76872552@gmail.com"
-        ? "David Frimpong"
-        : (
-            user.user_metadata?.full_name ||
-            user.user_metadata?.name ||
-            user.email?.split("@")[0] ||
-            "User"
-          );
+      email === "michaelbarkah23@gmail.com"
+        ? "Barkah Micheal"
+        : email === "oseidavidfrim76872552@gmail.com"
+          ? "David Frimpong"
+          : (
+              user.user_metadata?.full_name ||
+              user.user_metadata?.name ||
+              user.email?.split("@")[0] ||
+              "User"
+            );
 
     userName.textContent = fullName;
 
-    // David Frimpong's dashboard balance display.
-    // This display does not modify the actual wallet.
-    if(email === "oseidavidfrim76872552@gmail.com"){
-
-      walletAmount.textContent = "GH₵4,990.00";
+    // Barkah Micheal's display-only balance.
+    if (email === "michaelbarkah23@gmail.com") {
+      walletAmount.textContent = "GH₵3,600.00";
       walletNote.textContent = "Your available wallet balance";
-      previewNotice.style.display = "none";
-
       return;
     }
 
-    // All other customers see their actual wallet balance.
+    // David Frimpong's existing display-only balance.
+    if (email === "oseidavidfrim76872552@gmail.com") {
+      walletAmount.textContent = "GH₵4,990.00";
+      walletNote.textContent = "Your available wallet balance";
+      return;
+    }
+
+    // Other customers see their actual wallet balance.
     const {
       data: wallet,
       error: walletError
@@ -254,9 +258,9 @@ async function loadDashboard(){
       .eq("user_id", user.id)
       .maybeSingle();
 
-    if(walletError) throw walletError;
+    if (walletError) throw walletError;
 
-    if(!wallet){
+    if (!wallet) {
       walletAmount.textContent = "Unavailable";
       walletNote.textContent = "No wallet record found.";
       return;
@@ -264,21 +268,20 @@ async function loadDashboard(){
 
     const balance = Number(wallet.balance);
 
-    if(!Number.isFinite(balance)){
+    if (!Number.isFinite(balance)) {
       throw new Error("Invalid wallet balance");
     }
 
     walletAmount.textContent =
-      "GH₵" + balance.toLocaleString("en-GH",{
-        minimumFractionDigits:2,
-        maximumFractionDigits:2
+      "GH₵" + balance.toLocaleString("en-GH", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
       });
 
     walletNote.textContent = "Your available wallet balance";
 
-  }catch(error){
-
-    console.error("PrimePay dashboard error:",error);
+  } catch (error) {
+    console.error("PrimePay dashboard error:", error);
 
     walletAmount.textContent = "Unable to load";
     walletNote.textContent = "Please refresh or contact support.";
@@ -286,35 +289,32 @@ async function loadDashboard(){
     message.textContent =
       "Wallet connection error: " + error.message;
 
-  }finally{
-
+  } finally {
     loading = false;
-
   }
 }
 
 // Logout
 document.getElementById("logout").addEventListener(
   "click",
-  async function(){
+  async function() {
+    const { error } = await client.auth.signOut();
 
-    const {error} = await client.auth.signOut();
-
-    if(error){
+    if (error) {
       message.textContent = error.message;
       return;
     }
 
     window.location.replace("/login.html");
-
   }
 );
 
 loadDashboard();
 
-window.addEventListener("pageshow",function(event){
-  if(event.persisted) loadDashboard();
+window.addEventListener("pageshow", function(event) {
+  if (event.persisted) loadDashboard();
 });
 </script>
+
 </body>
 </html>
