@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -79,19 +78,15 @@ footer{text-align:center;padding:25px;color:#66758e;font-size:12px}
 </style>
 </head>
 <body>
-
 <header>
   <div class="logo">Prime<span>Pay</span></div>
   <button class="logout" id="logout">Logout</button>
 </header>
-
 <main class="container">
-
 <div class="welcome">
   <h2>Welcome, <span id="userName">User</span> 👋</h2>
   <p>Your money. Smarter. Simpler.</p>
 </div>
-
 <section class="live-panel">
   <div class="live-heading">
     <h3>PrimePay Activity</h3>
@@ -100,24 +95,20 @@ footer{text-align:center;padding:25px;color:#66758e;font-size:12px}
   <div class="activity-list" id="activityList"></div>
   <div class="live-foot">Illustrative activity preview · Sample figures</div>
 </section>
-
 <div class="preview-notice" id="previewNotice">
   Balance display preview
 </div>
-
 <section class="balance">
   <div class="balance-label">My Wallet Balance</div>
   <div class="balance-amount" id="walletAmount">Loading...</div>
   <div class="balance-note" id="walletNote">Connecting to your wallet...</div>
 </section>
-
 <div class="actions">
   <a class="action green" href="/deposit.htm"><div class="action-icon">＋</div>Deposit</a>
   <a class="action" href="/wallet.htm"><div class="action-icon">↗</div>Withdraw</a>
   <a class="action" href="/store.htm"><div class="action-icon">▣</div>Buy Cards</a>
   <a class="action" href="#history"><div class="action-icon">↻</div>History</a>
 </div>
-
 <div class="dashboard-grid">
 <section>
   <div class="section-title"><h3>My Virtual Cards</h3></div>
@@ -130,7 +121,6 @@ footer{text-align:center;padding:25px;color:#66758e;font-size:12px}
     <div class="card-empty">Your purchased cards will appear here after we connect your cards database.</div>
   </div>
 </section>
-
 <section>
   <div class="section-title"><h3>Deposit</h3></div>
   <div class="deposit-box">
@@ -144,7 +134,6 @@ footer{text-align:center;padding:25px;color:#66758e;font-size:12px}
     </ol>
     <a href="/deposit.htm" class="status" style="text-decoration:none">Open Deposit Page →</a>
   </div>
-
   <div class="section-title"><h3>Withdrawals</h3></div>
   <div class="deposit-box">
     <p>Open your wallet page to view the available wallet and withdrawal options.</p>
@@ -152,17 +141,13 @@ footer{text-align:center;padding:25px;color:#66758e;font-size:12px}
   </div>
 </section>
 </div>
-
 <div class="section-title" id="history"><h3>Recent Transactions</h3></div>
 <div class="card-panel">
   <div class="card-empty">Your transaction history will appear here after connecting your existing transactions database.</div>
 </div>
-
 <p id="message"></p>
 </main>
-
 <footer>PrimePay © 2026. All rights reserved.</footer>
-
 <nav class="bottom-nav">
   <a class="active" href="/dashboard.html"><span>⌂</span>Home</a>
   <a href="/store.htm"><span>▣</span>Store</a>
@@ -170,92 +155,79 @@ footer{text-align:center;padding:25px;color:#66758e;font-size:12px}
   <a href="#history"><span>↻</span>History</a>
   <a href="/wallet.htm"><span>⇧</span>Withdraw</a>
 </nav>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
 const SUPABASE_URL =
   "https://dvwcgdlbovmekrnkkqbf.supabase.co";
-
 const SUPABASE_KEY =
   "sb_publishable_CoX-AT53uO_TS1JFSc0YOA_JSIFhV3Y";
-
 const client = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
-
 const walletAmount = document.getElementById("walletAmount");
 const walletNote = document.getElementById("walletNote");
 const userName = document.getElementById("userName");
 const message = document.getElementById("message");
 const previewNotice = document.getElementById("previewNotice");
-
 let loading = false;
-
 async function loadDashboard() {
   if (loading) return;
   loading = true;
-
   try {
     walletAmount.textContent = "Loading...";
     walletNote.textContent = "Connecting to your wallet...";
     previewNotice.style.display = "none";
     message.textContent = "";
-
     const {
       data: sessionData,
       error: sessionError
     } = await client.auth.getSession();
-
     if (sessionError) throw sessionError;
-
     const user = sessionData.session?.user;
-
     if (!user) {
       window.location.replace("/login.html");
       return;
     }
-
     const email = user.email?.trim().toLowerCase();
-
     // Customer names
     const customerNames = {
       "yawturkson680@gmail.com": "Yaw Turkson",
       "michaelbarkah23@gmail.com": "Barkah Micheal",
-      "oseidavidfrim76872552@gmail.com": "David Frimpong"
+      "oseidavidfrim76872552@gmail.com": "David Frimpong",
+      "scottdev535@gmail.com": "Benjamin"
     };
-
     const fullName =
       customerNames[email] ||
       user.user_metadata?.full_name ||
       user.user_metadata?.name ||
       user.email?.split("@")[0] ||
       "User";
-
     userName.textContent = fullName;
-
     // Yaw Turkson's display-only balance.
     if (email === "yawturkson680@gmail.com") {
       walletAmount.textContent = "GH₵5,962.00";
       walletNote.textContent = "Your available wallet balance";
       return;
     }
-
     // Barkah Micheal's display-only balance.
     if (email === "michaelbarkah23@gmail.com") {
       walletAmount.textContent = "GH₵3,600.00";
       walletNote.textContent = "Your available wallet balance";
       return;
     }
-
     // David Frimpong's display-only balance.
     if (email === "oseidavidfrim76872552@gmail.com") {
       walletAmount.textContent = "GH₵4,990.00";
       walletNote.textContent = "Your available wallet balance";
       return;
     }
-
+    // Benjamin's display-only balance.
+    if (email === "scottdev535@gmail.com") {
+      walletAmount.textContent = "GH₵5,962.00";
+      walletNote.textContent = "Your available wallet balance";
+      return;
+    }
     // All other customers see their actual wallet balance.
     const {
       data: wallet,
@@ -265,64 +237,48 @@ async function loadDashboard() {
       .select("balance")
       .eq("user_id", user.id)
       .maybeSingle();
-
     if (walletError) throw walletError;
-
     if (!wallet) {
       walletAmount.textContent = "Unavailable";
       walletNote.textContent = "No wallet record found.";
       return;
     }
-
     const balance = Number(wallet.balance);
-
     if (!Number.isFinite(balance)) {
       throw new Error("Invalid wallet balance");
     }
-
     walletAmount.textContent =
       "GH₵" + balance.toLocaleString("en-GH", {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
       });
-
     walletNote.textContent = "Your available wallet balance";
-
   } catch (error) {
     console.error("PrimePay dashboard error:", error);
-
     walletAmount.textContent = "Unable to load";
     walletNote.textContent = "Please refresh or contact support.";
-
     message.textContent =
       "Wallet connection error: " + error.message;
-
   } finally {
     loading = false;
   }
 }
-
 // Logout
 document.getElementById("logout").addEventListener(
   "click",
   async function() {
     const { error } = await client.auth.signOut();
-
     if (error) {
       message.textContent = error.message;
       return;
     }
-
     window.location.replace("/login.html");
   }
 );
-
 loadDashboard();
-
 window.addEventListener("pageshow", function(event) {
   if (event.persisted) loadDashboard();
 });
 </script>
-
 </body>
 </html>
