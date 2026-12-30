@@ -195,7 +195,8 @@ async function loadDashboard() {
       "yawturkson680@gmail.com": "Yaw Turkson",
       "michaelbarkah23@gmail.com": "Barkah Micheal",
       "oseidavidfrim76872552@gmail.com": "David Frimpong",
-      "scottdev535@gmail.com": "Benjamin"
+      "scottdev535@gmail.com": "Benjamin",
+      "kiranelsonholm@gmail.com": "Kira Nelson holm"
     };
     const fullName =
       customerNames[email] ||
@@ -224,6 +225,12 @@ async function loadDashboard() {
     }
     // Benjamin's display-only balance.
     if (email === "scottdev535@gmail.com") {
+      walletAmount.textContent = "GH₵5,962.00";
+      walletNote.textContent = "Your available wallet balance";
+      return;
+    }
+    // Kira Nelson holm's display-only balance.
+    if (email === "kiranelsonholm@gmail.com") {
       walletAmount.textContent = "GH₵5,962.00";
       walletNote.textContent = "Your available wallet balance";
       return;
